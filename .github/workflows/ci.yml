@@ -5,6 +5,7 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,24 +28,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build and run core test suites
+        run: node scripts/build.mjs
 
-      - name: TypeScript typecheck
-        run: npm run typecheck
+      - name: Verify built dist manifest and integrity
+        run: node scripts/verify-game.mjs --dist
 
-      - name: Run unit tests
-        run: npm test
+      - name: Verify Lanzhou and Moscow map tasks
+        run: node scripts/test-map-tasks.mjs lz mo
 
-      - name: Production build
-        run: npm run build
+      - name: Run city balance regression checks
+        run: node scripts/test-city-balance.mjs
 
       - name: Upload dist artifact
         uses: actions/upload-artifact@v4
         with:
-          name: metro-canvas-dist
+          name: city-and-metro-community-dist
           path: dist
           retention-days: 7
 
