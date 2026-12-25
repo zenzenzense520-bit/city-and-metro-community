@@ -516,6 +516,216 @@ function translateRu(raw) {
   return res.slice(0, 24);
 }
 
+// 严格按方向缝合海岸线（OSM 约定：沿 natural=coastline 前进方向左手边为陆地，右手边为海洋，不可反转）
+function stitchDirected(segments) {
+  const rings = [];
+  const open = [];
+  const pKey = (lat, lon) => `${Math.round(lat * 1e6)},${Math.round(lon * 1e6)}`;
+  for (const seg of segments) {
+    if (!seg || seg.length < 2) continue;
+    const f = seg[0], l = seg[seg.length - 1];
+    if (seg.length >= 4 && pKey(f.lat, f.lon) === pKey(l.lat, l.lon)) rings.push(seg);
+    else open.push(seg.slice());
+  }
+  const byHead = new Map();
+  for (let i = 0; i < open.length; i++) {
+    const k = pKey(open[i][0].lat, open[i][0].lon);
+    if (!byHead.has(k)) byHead.set(k, []);
+    byHead.get(k).push(i);
+  }
+  const used = new Uint8Array(open.length);
+  const chains = [];
+  // 先从入度为 0 的起点开始拼接，再处理剩余环
+  const tailKeys = new Set(open.map((s) => pKey(s[s.length - 1].lat, s[s.length - 1].lon)));
+  const order = [];
+  for (let i = 0; i < open.length; i++) if (!tailKeys.has(pKey(open[i][0].lat, open[i][0].lon))) order.push(i);
+  for (let i = 0; i < open.length; i++) order.push(i);
+  for (const startIdx of order) {
+    if (used[startIdx]) continue;
+    used[startIdx] = 1;
+    let chain = open[startIdx].slice();
+    while (true) {
+      const tail = chain[chain.length - 1];
+      const tk = pKey(tail.lat, tail.lon);
+      if (chain.length >= 4 && tk === pKey(chain[0].lat, chain[0].lon)) break;
+      const cands = byHead.get(tk);
+      let nextIdx = -1;
+      if (cands) {
+        for (const idx of cands) {
+          if (!used[idx]) { nextIdx = idx; break; }
+        }
+      }
+      if (nextIdx < 0) break;
+      used[nextIdx] = 1;
+      chain = chain.concat(open[nextIdx].slice(1));
+    }
+    const f = chain[0], l = chain[chain.length - 1];
+    if (chain.length >= 4 && Math.hypot(f.lat - l.lat, f.lon - l.lon) < 0.0005) rings.push(chain);
+    else if (chain.length >= 2) chains.push(chain);
+  }
+  return { rings, chains };
+}
+
+// 用扩展边界框裁剪有向海岸线，并沿边界 CCW（保持网格坐标系左手边为陆地）闭合生成陆地内洞
+function buildSeaWaterEntry(coastEls, toXY, W, H, seaNameIdx, landCheckLatLon) {
+  const M = 4;
+  const x0 = -M, x1 = W + M, y0 = -M, y1 = H + M;
+  const wBox = x1 - x0, hBox = y1 - y0, perim = 2 * (wBox + hBox);
+  const inBox = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+
+  // 边界 CCW 参数 t（屏幕 y 向下：右边缘上行 -> 上边缘左行 -> 左边缘下行 -> 下边缘右行）
+  const boundaryParam = (x, y) => {
+    const eps = 1e-4;
+    if (Math.abs(x - x1) <= eps) return y1 - y;                           // [0, hBox]
+    if (Math.abs(y - y0) <= eps) return hBox + (x1 - x);                   // [hBox, hBox + wBox]
+    if (Math.abs(x - x0) <= eps) return hBox + wBox + (y - y0);            // [hBox + wBox, 2*hBox + wBox]
+    return 2 * hBox + wBox + (x - x0);                                     // [2*hBox + wBox, perim]
+  };
+  const corners = [
+    { t: hBox, x: x1, y: y0 },
+    { t: hBox + wBox, x: x0, y: y0 },
+    { t: 2 * hBox + wBox, x: x0, y: y1 },
+    { t: perim, x: x1, y: y1 },
+  ];
+
+  // Liang-Barsky 裁剪单条线段至 [x0, x1] x [y0, y1]
+  function clipSeg(ax, ay, bx, by) {
+    let t0 = 0, t1 = 1;
+    const dx = bx - ax, dy = by - ay;
+    const checks = [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]];
+    for (const [p, q] of checks) {
+      if (Math.abs(p) < 1e-12) {
+        if (q < 0) return null;
+      } else {
+        const r = q / p;
+        if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; }
+        else { if (r < t0) return null; if (r < t1) t1 = r; }
+      }
+    }
+    if (t1 < t0) return null;
+    return [ax + t0 * dx, ay + t0 * dy, ax + t1 * dx, ay + t1 * dy, t0 > 0, t1 < 1];
+  }
+
+  const wayGeoms = coastEls.filter((e) => e.type === 'way' && e.geometry && e.geometry.length >= 2).map((e) => e.geometry);
+  const { rings, chains } = stitchDirected(wayGeoms);
+  const landPolys = [];
+  const openArcs = []; // { pts: [x,y,...], tEnter, tExit }
+
+  const processOpenChain = (xyPts) => {
+    let cur = null;
+    for (let i = 0; i + 2 < xyPts.length; i += 2) {
+      const c = clipSeg(xyPts[i], xyPts[i + 1], xyPts[i + 2], xyPts[i + 3]);
+      if (!c) {
+        if (cur && cur.length >= 4) { openArcs.push(cur); cur = null; }
+        continue;
+      }
+      const [ax, ay, bx, by, clippedStart, clippedEnd] = c;
+      if (!cur) cur = [ax, ay];
+      else if (clippedStart || Math.hypot(cur[cur.length - 2] - ax, cur[cur.length - 1] - ay) > 1e-3) {
+        if (cur.length >= 4) openArcs.push(cur);
+        cur = [ax, ay];
+      }
+      cur.push(bx, by);
+      if (clippedEnd) {
+        if (cur.length >= 4) openArcs.push(cur);
+        cur = null;
+      }
+    }
+    if (cur && cur.length >= 4) openArcs.push(cur);
+  };
+
+  for (const r of rings) {
+    const xy = [];
+    let allIn = true, anyIn = false;
+    for (const pt of r) {
+      const [x, y] = toXY(pt.lat, pt.lon);
+      xy.push(x, y);
+      if (inBox(x, y)) anyIn = true; else allIn = false;
+    }
+    if (!anyIn) continue;
+    if (allIn) landPolys.push(xy);
+    else processOpenChain(xy);
+  }
+  for (const ch of chains) {
+    const xy = [];
+    for (const pt of ch) {
+      const [x, y] = toXY(pt.lat, pt.lon);
+      xy.push(x, y);
+    }
+    processOpenChain(xy);
+  }
+
+  // 把首尾都在框边上的弧段按边界 CCW 缝合为闭合陆地多边形
+  const validArcs = [];
+  for (const pts of openArcs) {
+    const sx = pts[0], sy = pts[1], ex = pts[pts.length - 2], ey = pts[pts.length - 1];
+    const onEdge = (x, y) => Math.abs(x - x0) < 1e-2 || Math.abs(x - x1) < 1e-2 || Math.abs(y - y0) < 1e-2 || Math.abs(y - y1) < 1e-2;
+    if (onEdge(sx, sy) && onEdge(ex, ey)) {
+      validArcs.push({ pts, tEnter: boundaryParam(sx, sy), tExit: boundaryParam(ex, ey) });
+    }
+  }
+  const usedArc = new Uint8Array(validArcs.length);
+  const appendBoundaryWalk = (out, tFrom, tTo) => {
+    const dist = (tTo - tFrom + perim) % perim;
+    const hits = [];
+    for (const c of corners) {
+      const d = (c.t - tFrom + perim) % perim;
+      if (d > 1e-4 && d < dist - 1e-4) hits.push({ d, x: c.x, y: c.y });
+    }
+    hits.sort((a, b) => a.d - b.d);
+    for (const c of hits) out.push(c.x, c.y);
+  };
+
+  for (let i = 0; i < validArcs.length; i++) {
+    if (usedArc[i]) continue;
+    const poly = [];
+    let cur = i;
+    let guard = 0;
+    while (!usedArc[cur] && guard++ <= validArcs.length) {
+      usedArc[cur] = 1;
+      const a = validArcs[cur];
+      for (let k = 0; k < a.pts.length; k += 2) poly.push(a.pts[k], a.pts[k + 1]);
+      // 沿边界 CCW 找到距离 a.tExit 最近的进入点（包括起点 i）
+      let bestIdx = -1, bestDist = Infinity;
+      for (let j = 0; j < validArcs.length; j++) {
+        if (usedArc[j] && j !== i) continue;
+        const d = (validArcs[j].tEnter - a.tExit + perim) % perim;
+        if (d < bestDist) { bestDist = d; bestIdx = j; }
+      }
+      if (bestIdx < 0) break;
+      appendBoundaryWalk(poly, a.tExit, validArcs[bestIdx].tEnter);
+      if (bestIdx === i) break;
+      cur = bestIdx;
+    }
+    if (poly.length >= 6) landPolys.push(poly);
+  }
+
+  // 射线法校验参考陆地点确实落在某个陆地内洞内
+  const pointInRing = (px, py, pts) => {
+    let inside = false;
+    const n = pts.length / 2;
+    for (let i = 0, j = n - 1; i < n; j = i++) {
+      const xi = pts[2 * i], yi = pts[2 * i + 1], xj = pts[2 * j], yj = pts[2 * j + 1];
+      if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
+    }
+    return inside;
+  };
+  if (landCheckLatLon) {
+    const [lx, ly] = toXY(landCheckLatLon[0], landCheckLatLon[1]);
+    const ok = landPolys.some((p) => pointInRing(lx, ly, p));
+    if (!ok) throw new Error(`Sea mask check failed: land reference (${lx.toFixed(1)}, ${ly.toFixed(1)}) not inside any land polygon! arcs=${validArcs.length}, polys=${landPolys.length}`);
+  }
+
+  const outer = [x0, y0, x1, y0, x1, y1, x0, y1];
+  const encoded = ['o' + encCoords(outer)];
+  for (const p of landPolys) {
+    const simp = simplifyRing(p, 0.025);
+    if (simp.length >= 6 && ringArea(simp) >= 0.03) encoded.push('i' + encCoords(simp));
+  }
+  console.log(`  [coast] ways=${wayGeoms.length}, rings=${rings.length}, openArcs=${validArcs.length}, landHoles=${encoded.length - 1}`);
+  return [seaNameIdx, ...encoded];
+}
+
 // 城市配置定义
 const CITIES = {
   lz: {
@@ -547,6 +757,42 @@ const CITIES = {
       if (zh && !/[А-Яа-яЁё]/.test(zh)) return zh;
       const raw = (tags.name || tags['name:ru'] || '').trim();
       return translateRu(raw);
+    },
+  },
+  dl: {
+    id: 'dl',
+    title: '大连',
+    W: 168,
+    H: 160,
+    ZONE: 4,
+    proj: { lon0: 121.44, lat0: 39.20, kx: 345.03, ky: 444.1 },
+    coastal: true,
+    seaName: '黄海与渤海',
+    landCheck: [38.9226, 121.6435], // 中山广场（陆地参考校验点）
+    roadSplits: 1,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
+  ur: {
+    id: 'ur',
+    title: '乌鲁木齐',
+    W: 152,
+    H: 160,
+    ZONE: 4,
+    proj: { lon0: 87.36, lat0: 44.08, kx: 320.0, ky: 444.1 },
+    roadSplits: 1,
+    streetSplits: 1,
+    greenSplits: 1,
+    pickName(tags) {
+      const raw = (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+      if (!raw) return '';
+      if (/[\u4e00-\u9fff]/.test(raw)) {
+        return raw.replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200E\u200F]+/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+      return raw;
     },
   },
 };
@@ -758,8 +1004,17 @@ out geom qt;`);
 );
 out center tags qt;`);
 
-    // 1. 水系
+    // 1. 水系（海滨城市先写入由 OSM coastline 生成的海面掩码）
     const water = [];
+    if (cfg.coastal) {
+      const coastBBox = getBBox(cfg, 0.12);
+      const coastEls = await fetchLayer(cityId, 'coastline', coastBBox, 1, (b) => `[out:json][timeout:60];
+(
+  way["natural"="coastline"](${b});
+);
+out geom qt;`);
+      water.push(buildSeaWaterEntry(coastEls, toXY, cfg.W, cfg.H, intern(cfg.seaName || '海域'), cfg.landCheck));
+    }
     for (const el of waterEls) {
       const t = el.tags || {};
       const nm = intern(cfg.pickName(t));
@@ -935,7 +1190,7 @@ out center tags qt;`);
 
 const targets = process.argv.slice(2);
 if (!targets.length) {
-  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo> [...]');
+  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo|dl|ur> [...]');
   process.exit(1);
 }
 for (const id of targets) {

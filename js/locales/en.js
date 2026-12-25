@@ -28802,6 +28802,10 @@ Object.assign(window.CM.I18N_EN_MAP.sy, {
 // 社区修改版（新增兰州、莫斯科）：全局与双城英文翻译，按需补齐车型、节庆、本地专项任务与地名
 Object.assign(window.CM.I18N_EN, {
   "非商业社区修改版（新增兰州、莫斯科）": "Non-commercial Community Mod (Lanzhou & Moscow)",
+  "非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐）": "Non-commercial Community Mod (Lanzhou, Moscow, Dalian & Urumqi)",
+  "原作者": "Original Author",
+  "原版游戏网站": "Official Web Edition",
+  "原始仓库": "Original Repository",
   "俄罗斯": "Russia",
   "社区扩展": "Community Mod",
   "市政投资与公私合作": "Municipal Investment & PPP",
@@ -28810,9 +28814,11 @@ Object.assign(window.CM.I18N_EN, {
   "亿卢布": " ×100M RUB",
   "苏联卢布 → 新卢布": "Soviet Ruble → New Ruble",
   "穿黄轨道": "Yellow River crossing track",
+  "跨海轨道": "Cross-bay sea track",
+  "地铁 + 有轨电车": "Metro + Tram",
   "红场与克里姆林宫": "Red Square & Kremlin",
   "在 5 号线老环线外围建成一条至少 32 km 的大环线，衔接三条放射线并全网形成六座换乘枢纽。": "Build an outer loop of at least 32 km around Line 5 connecting three radial lines and six interchange stations network-wide.",
-  // 兰州与莫斯科地图概览
+  // 兰州、莫斯科、大连、乌鲁木齐地图概览
   "兰州": "Lanzhou",
   "兰州 · 2000": "Lanzhou · 2000",
   "两山夹一河，四十公里黄河谷地": "Two mountains, one river: a 40 km Yellow River valley",
@@ -28830,7 +28836,16 @@ Object.assign(window.CM.I18N_EN, {
   "单中心多环": "Radial & rings",
   "既有环线": "Existing Circle Line",
   "1 号线与环线 24 站": "Lines 1 & 5 (24 stations)",
-  // 兰州与莫斯科本地专项任务（CityMissions）
+  "大连": "Dalian",
+  "大连 · 2000": "Dalian · 2000",
+  "黄渤海半岛，百年电车与跨海地铁": "Peninsula on two seas: historic trams and cross-bay metro",
+  "真实地理 · 2000 年起 · 人民币 · 地铁与百年有轨电车 · 社区扩展": "Real geography · From 2000 · CNY · Metro & Historic Trams · Community Mod",
+  "乌鲁木齐": "Urumqi",
+  "乌鲁木齐 · 2000": "Urumqi · 2000",
+  "天山北麓，从丝路古城到亚欧枢纽": "Northern Tianshan foothills: from Silk Road city to Eurasian hub",
+  "轴向河谷": "Axial valley",
+  "图内机场": "In-map airport",
+  // 四城本地专项任务（CityMissions）
   "城关老城主轴": "Chengguan Old Town Axis",
   "沿庆阳路把西关什字和东方红广场串成骨干客流走廊。": "Link Xiguan Cross and Dongfanghong Square along Qingyang Road as the core corridor.",
   "东方红广场换乘": "Dongfanghong Square Interchange",
@@ -28839,6 +28854,14 @@ Object.assign(window.CM.I18N_EN, {
   "把白俄罗斯站和市中心的剧院广场串起来，分担环线客流。": "Connect Belorusskaya Station and Teatralnaya Square to relieve the Circle Line.",
   "鲍曼科教走廊": "Bauman Campus Corridor",
   "从库尔斯克站向东延伸到鲍曼大学一带，缓解东向通勤压力。": "Extend east from Kurskaya to the Bauman University district to ease eastern commutes.",
+  "中山路双核心": "Zhongshan Road Twin Hubs",
+  "用大运量线路或有轨电车把中山广场和西安路商圈连成一线。": "Connect Zhongshan Square and Xi'an Road commercial districts by metro or historic tram.",
+  "青泥洼桥换乘": "Qingniwaqiao Interchange",
+  "在大连最繁忙的青泥洼桥交汇两条线路，分担主城与跨湾换乘压力。": "Bring two lines together at busy Qingniwaqiao to balance downtown and cross-bay transfers.",
+  "大巴扎老城中轴": "Grand Bazaar Old Town Axis",
+  "把国际大巴扎、南门和北门串成高效的南北地下通勤通道。": "Connect the Grand Bazaar, South Gate, and North Gate into a high-capacity north-south trunk.",
+  "八楼换乘枢纽": "Balou Interchange Hub",
+  "在友好商圈北端的八楼交汇两条线路，衔接老城、高新区与高铁方向。": "Link two lines at Balou to connect the old town, Hi-Tech Zone, and high-speed rail hub.",
   // 节庆（js/festivals.js）
   "胜利日": "Victory Day",
   "5 月 9 日胜利日，今晚莫斯科河畔放礼花": "May 9 Victory Day: fireworks light up the Moskva River tonight.",
@@ -28846,7 +28869,7 @@ Object.assign(window.CM.I18N_EN, {
   "九月初的莫斯科城市日，全城亮起彩灯，晚上河边放烟花": "Early-September Moscow City Day: festive lights across the city and evening riverside fireworks.",
   "东正教圣诞与新年": "Orthodox Christmas & New Year",
   "市中心立起新年冷杉树，街上挂满彩灯": "A New Year spruce stands downtown and main avenues glow with holiday lights.",
-  // 兰州车型（js/fleet.js：name / short / desc）
+  // 兰州车型
   "兰州地铁 A 型防风沙列车（1 号线）": "Lanzhou Metro Type A Sand-Proof Train (Line 1)",
   "兰州 1 号线 A 型": "Lanzhou L1 Type A",
   "中车长客针对西北风沙气候研制的 6 节 A 型车，配备防风沙滤网与加强密封，承担东西走廊大客流": "6-car Type A train built by CRRC Changchun with sand filters and reinforced seals for Lanzhou's east-west trunk.",
@@ -28856,7 +28879,7 @@ Object.assign(window.CM.I18N_EN, {
   "兰州中川快线列车": "Lanzhou Zhongchuan Express Train",
   "中川快线": "Zhongchuan Express",
   "最高 120 km/h 的市域快线列车，适合衔接西固、榆中与北缘中川机场接驳口": "120 km/h suburban express train suited for Xigu, Yuzhong, and the northern Zhongchuan Airport link.",
-  // 莫斯科车型（js/fleet.js：name / short / desc）
+  // 莫斯科车型
   "梅季希 D 型车（Тип Д）": "Metrowagonmash Type D",
   "D 型车": "Type D",
   "1950—1960 年代莫斯科环线与老放射线的主力车型，经典的绿白双色涂装与柔和暖光车厢": "1950s–1960s mainstay of Moscow's Circle and early radial lines in classic green-and-cream livery.",
@@ -28877,7 +28900,33 @@ Object.assign(window.CM.I18N_EN, {
   "全车贯通、加宽车门与静音空调的新一代旗舰车型，投入大环线与最繁忙的放射干线运营": "Flagship open-gangway train with wider doors and quiet climate control serving the Big Circle and busiest radials.",
   "ES2G「燕子」快线动车组（Ласточка）": "ES2G Lastochka Express",
   "燕子快线": "Lastochka",
-  "最高 120 km/h 的城际市域动车组，用于莫斯科中央环线（MCC）与机场快速接驳通道": "120 km/h suburban EMU operating on the Moscow Central Circle (MCC) and rapid airport corridors."
+  "最高 120 km/h 的城际市域动车组，用于莫斯科中央环线（MCC）与机场快速接驳通道": "120 km/h suburban EMU operating on the Moscow Central Circle (MCC) and rapid airport corridors.",
+  // 大连车型
+  "大连 3000 型老式有轨电车（201 路）": "Dalian Class 3000 Heritage Tram (Route 201)",
+  "3000 老电车": "Class 3000 Tram",
+  "延续百年的 201 路木质内饰复古有轨电车，绿白经典涂装穿行中山老城历史街区": "Century-old Route 201 wooden-interior heritage streetcar in classic green-and-cream running through old Zhongshan.",
+  "大连 DL6WA 现代有轨电车（202 路）": "Dalian DL6WA Modern Tram (Route 202)",
+  "DL6WA 电车": "DL6WA Tram",
+  "大连自主研制的现代低地板铰接有轨电车，承担星海、黑石礁与兴工街地面大客流": "Locally developed articulated low-floor tram serving heavy street-level ridership along Xinghai and Heishijiao.",
+  "大连快轨 3 号线列车（中车大连）": "Dalian Line 3 Express Train (CRRC Dalian)",
+  "快轨 3 号线": "Line 3 Express",
+  "2002 年通车的金普快轨经典不锈钢红白列车，最高 100 km/h，串联主城与开发区": "100 km/h stainless-steel express train built for the 2002 Jinpu Line 3 linking downtown and the Development Zone.",
+  "大连地铁 B 型车（中车大连）": "Dalian Metro Type B Train (CRRC Dalian)",
+  "大连 B 型": "Dalian Type B",
+  "中车大连本土研制的不锈钢 6 节 B 型车，承担 1、2、5 号线主城与跨海干线运输": "6-car stainless-steel Type B metro train built by CRRC Dalian for downtown and cross-bay trunk lines.",
+  "大连市域快轨列车（12/13 号线）": "Dalian Suburban Express Train (Lines 12/13)",
+  "大连快轨": "Dalian Express",
+  "最高 120 km/h 的市域快线车辆，适合金州、小窑湾与旅顺方向的长距离快速通勤": "120 km/h suburban rapid train suited for long-distance commutes to Jinzhou, Xiaoyaowan, and Lvshun.",
+  // 乌鲁木齐车型
+  "乌鲁木齐地铁 1 号线防寒抗风沙 A 型车": "Urumqi Metro Line 1 Cold-Proof Type A Train",
+  "乌鲁木齐 1 号线 A 型": "Urumqi L1 Type A",
+  "中车株机针对西北极寒与风沙气候研制的 6 节 A 型车，配备防寒密封与双层电加热玻璃": "6-car Type A train built by CRRC Zhuzhou with -35°C cold insulation, sand seals, and heated glazing.",
+  "乌鲁木齐地铁 2 号线 A 型车": "Urumqi Metro Line 2 Type A Train",
+  "乌鲁木齐 2 号线 A 型": "Urumqi L2 Type A",
+  "面向高铁乌鲁木齐站与老城骨干换乘走廊的新一代 6 节节能 A 型列车": "Next-generation energy-saving 6-car Type A train serving Urumqi HSR Station and core interchange corridors.",
+  "乌鲁木齐机场与米东快线列车": "Urumqi Airport & Midong Express Train",
+  "天山快线": "Tianshan Express",
+  "最高 120 km/h 的市域快线列车，高效衔接国际机场北航站区、高铁片区与米东新城": "120 km/h suburban express train linking the airport North Terminal, HSR district, and Midong New Town."
 });
 
 window.CM.I18N_EN_MAP.lz = {
@@ -28929,4 +28978,47 @@ window.CM.I18N_EN_MAP.mo = {
   "猎人商行": "Okhotny Ryad",
   "基辅": "Kievskaya",
   "帕韦列茨": "Paveletskaya"
+};
+
+window.CM.I18N_EN_MAP.dl = {
+  "大连湾": "Dalian Bay",
+  "星海湾": "Xinghai Bay",
+  "金州湾": "Jinzhou Bay",
+  "大窑湾": "Dayaowan",
+  "黄海与渤海": "Yellow & Bohai Seas",
+  "中山广场": "Zhongshan Square",
+  "青泥洼桥": "Qingniwaqiao",
+  "西安路": "Xi'an Road",
+  "人民广场": "People's Square",
+  "星海广场": "Xinghai Square",
+  "东港商务区": "Donggang CBD",
+  "大连周水子国际机场": "Dalian Zhoushuizi International Airport",
+  "大连站": "Dalian Railway Station",
+  "大连北站": "Dalian North Railway Station",
+  "大连国际会议中心": "Dalian International Conference Center",
+  "梭鱼湾专业足球场": "Suoyuwan Football Stadium",
+  "梭鱼湾": "Suoyuwan",
+  "开发区": "Development Zone",
+  "金州": "Jinzhou",
+  "老虎滩海洋公园": "Tiger Beach Ocean Park"
+};
+
+window.CM.I18N_EN_MAP.ur = {
+  "水磨河与和平渠": "Shuimo River & Heping Canal",
+  "新疆国际大巴扎": "Xinjiang International Grand Bazaar",
+  "红山塔": "Hongshan Pagoda",
+  "乌鲁木齐地窝堡国际机场": "Urumqi Diwopu International Airport",
+  "乌鲁木齐站": "Urumqi Railway Station",
+  "乌鲁木齐南站": "Urumqi South Railway Station",
+  "新疆国际会展中心": "Xinjiang International Convention & Exhibition Center",
+  "二道桥": "Erdaoqiao",
+  "南门": "South Gate",
+  "北门": "North Gate",
+  "八楼": "Balou",
+  "小西沟": "Xiaoxigou",
+  "铁路局": "Railway Bureau",
+  "国际机场": "International Airport",
+  "三屯碑": "Santunbei",
+  "南湖广场": "Nanhu Square",
+  "米东区": "Midong District"
 };

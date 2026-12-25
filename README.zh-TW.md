@@ -1,7 +1,7 @@
-# 城市與地鐵 · 非商業社區修改版（新增蘭州、莫斯科）
+# 城市與地鐵 · 非商業社區修改版（新增蘭州、莫斯科、大連、烏魯木齊）
 
-> **非商業社區修改版聲明**：本儲存庫為基於 [VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro)（v3.6.0，Copyright © 2026 VinsonFung）製作的非商業社區修改版，新增**蘭州（2000）**與**莫斯科（1970）**兩座城市，完整保留原版非商業使用授權（[LICENSE.txt](./LICENSE.txt)）與 OpenStreetMap ODbL 1.0 聲明（[THIRD_PARTY_NOTICES.txt](./THIRD_PARTY_NOTICES.txt)）。  
-> **[線上遊玩社區修改版](https://zenzenzense520-bit.github.io/metro-canvas/)** · [原版線上地址](https://city-and-metro.pages.dev) · [原版原始碼儲存庫](https://github.com/VinsonFung/city-and-metro)
+> **非商業社區修改版聲明**：本儲存庫為基於 [VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro)（v3.6.0，原作者：[VinsonFung](https://github.com/VinsonFung)，Copyright © 2026 VinsonFung）製作的非商業社區修改版，新增**蘭州（2000）**、**莫斯科（1970）**、**大連（2000）**與**烏魯木齊（2000）**四座城市，完整保留原版非商業使用授權（[LICENSE.txt](./LICENSE.txt)）與 OpenStreetMap ODbL 1.0 聲明（[THIRD_PARTY_NOTICES.txt](./THIRD_PARTY_NOTICES.txt)）。  
+> **[線上遊玩社區修改版](https://zenzenzense520-bit.github.io/city-and-metro-community/)** · [原版線上地址](https://city-and-metro.pages.dev) · [原版原始碼儲存庫](https://github.com/VinsonFung/city-and-metro)
 
 [简体中文](./README.md) · **繁體中文** · [English](./README.en.md)
 

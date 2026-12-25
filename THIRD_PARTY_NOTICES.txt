@@ -18,8 +18,10 @@ js/geo_mi.js (Miami), js/geo_tj.js (Tianjin), js/geo_cq.js (Chongqing),
 js/geo_cd.js (Chengdu, from the Geofabrik Sichuan extract),
 js/geo_qd.js (Qingdao, from the Geofabrik China and Shandong extracts
 with additional coastline data from Overpass), js/geo_se.js (Seoul),
-js/geo_su.js (Suzhou), js/geo_lz.js (Lanzhou, community extension via Overpass)
-and js/geo_mo.js (Moscow, community extension via Overpass) contain
+js/geo_su.js (Suzhou), js/geo_lz.js (Lanzhou, community extension via Overpass),
+js/geo_mo.js (Moscow, community extension via Overpass),
+js/geo_dl.js (Dalian, community extension via Overpass with coastline data)
+and js/geo_ur.js (Urumqi, community extension via Overpass) contain
 preprocessed OpenStreetMap geographic data, including waterways, roads,
 railways, green areas, boundaries and place names.
 That database remains available under ODbL 1.0. The game's non-commercial

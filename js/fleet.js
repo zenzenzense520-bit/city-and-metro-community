@@ -176,6 +176,16 @@
     M({ id: 'mo-oka', maps: ['mo'], name: '81-760/761「奥卡」（Ока）', short: '奥卡', from: 2012, to: 2020, cap: 280, price: 410, ops: 0.88, life: 35, max: 8, kmh: 90, look: 'steel', lookX: { band: '#d62728' }, desc: '配备全车空调、异步牵引电机与降噪车厢的新一代 8 节不锈钢干线列车' }),
     M({ id: 'mo-moskva', maps: ['mo'], name: '81-775「莫斯科-2020」（Москва-2020）', short: '莫斯科-2020', from: 2020, to: 9999, cap: 310, price: 470, ops: 0.83, life: 35, max: 8, kmh: 90, look: 'future', lookX: { band: '#e32636' }, desc: '全车贯通、加宽车门与静音空调的新一代旗舰车型，投入大环线与最繁忙的放射干线运营' }),
     M({ id: 'mo-lastochka', maps: ['mo'], name: 'ES2G「燕子」快线动车组（Ласточка）', short: '燕子快线', from: 2015, to: 9999, cap: 280, price: 500, ops: 0.89, life: 35, max: 6, kmh: 120, look: 'whiteNew', lookX: { band: '#d52b1e' }, desc: '最高 120 km/h 的城际市域动车组，用于莫斯科中央环线（MCC）与机场快速接驳通道' }),
+    // 大连（社区扩展）：百年有轨电车（tram 制式）+ 中车大连快轨与地铁 B 型车
+    M({ id: 'dl-tram3000', maps: ['dl'], sys: 'tram', name: '大连 3000 型老式有轨电车（201 路）', short: '3000 老电车', from: 1935, to: 9999, cap: 150, price: 210, ops: 0.96, life: 50, max: 2, kmh: 50, look: 'classicLine', lookX: { body: '#2f6a47', band: '#ede4cc' }, desc: '延续百年的 201 路木质内饰复古有轨电车，绿白经典涂装穿行中山老城历史街区' }),
+    M({ id: 'dl-tram-dl6wa', maps: ['dl'], sys: 'tram', name: '大连 DL6WA 现代有轨电车（202 路）', short: 'DL6WA 电车', from: 2002, to: 9999, cap: 220, price: 300, ops: 0.89, life: 35, max: 2, kmh: 65, look: 'whiteNew', lookX: { band: '#0088ce' }, desc: '大连自主研制的现代低地板铰接有轨电车，承担星海、黑石礁与兴工街地面大客流' }),
+    M({ id: 'dl-r3', maps: ['dl'], name: '大连快轨 3 号线列车（中车大连）', short: '快轨 3 号线', from: 2002, to: 2020, cap: 240, price: 360, ops: 0.94, life: 30, max: 6, kmh: 100, look: 'white', lookX: { band: '#d52b1e' }, desc: '2002 年通车的金普快轨经典不锈钢红白列车，最高 100 km/h，串联主城与开发区' }),
+    M({ id: 'dl-b', maps: ['dl'], name: '大连地铁 B 型车（中车大连）', short: '大连 B 型', from: 2013, to: 9999, cap: 255, price: 380, ops: 0.88, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0088ce' }, desc: '中车大连本土研制的不锈钢 6 节 B 型车，承担 1、2、5 号线主城与跨海干线运输' }),
+    M({ id: 'dl-fast', maps: ['dl'], name: '大连市域快轨列车（12/13 号线）', short: '大连快轨', from: 2018, to: 9999, cap: 250, price: 440, ops: 0.88, life: 35, max: 6, kmh: 120, look: 'paint', lookX: { band: '#00a651' }, desc: '最高 120 km/h 的市域快线车辆，适合金州、小窑湾与旅顺方向的长距离快速通勤' }),
+    // 乌鲁木齐（社区扩展）：适应 -35°C 极寒与风沙的 A 型干线车与临空快车
+    M({ id: 'ur-a1', maps: ['ur'], name: '乌鲁木齐地铁 1 号线防寒抗风沙 A 型车', short: '乌鲁木齐 1 号线 A 型', from: 2017, to: 9999, cap: 310, price: 420, ops: 0.89, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0088ce' }, desc: '中车株机针对西北极寒与风沙气候研制的 6 节 A 型车，配备防寒密封与双层电加热玻璃' }),
+    M({ id: 'ur-a2', maps: ['ur'], name: '乌鲁木齐地铁 2 号线 A 型车', short: '乌鲁木齐 2 号线 A 型', from: 2021, to: 9999, cap: 310, price: 430, ops: 0.87, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#e4002b' }, desc: '面向高铁乌鲁木齐站与老城骨干换乘走廊的新一代 6 节节能 A 型列车' }),
+    M({ id: 'ur-fast', maps: ['ur'], name: '乌鲁木齐机场与米东快线列车', short: '天山快线', from: 2018, to: 9999, cap: 260, price: 460, ops: 0.90, life: 35, max: 6, kmh: 120, look: 'future', lookX: { band: '#00a651' }, desc: '最高 120 km/h 的市域快线列车，高效衔接国际机场北航站区、高铁片区与米东新城' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
@@ -200,6 +210,7 @@
     'ld-dlr-p86': ['lrv', { car: 28, panto: false }], 'ld-dlr-b90': ['lrv', { car: 28, panto: false }], 'ld-dlr-b07': ['lrv', { car: 28, panto: false }], 'ld-dlr': ['lrv', { car: 28, panto: false }],   // 码头区轻轨：第三轨供电
     'pa-tfs': ['tram', { car: 29, sec: 3, floor: 0.45, w: 2.3 }], 'pa-citadis302': ['tram', { car: 33, sec: 5, w: 2.4 }], 'pa-citadis402': ['tram', { car: 43, sec: 7, w: 2.4 }],
     'sy-variotram': ['tram', { car: 29, sec: 5 }], 'sy-urbos': ['tram', { car: 33, sec: 5 }], 'sy-citadis': ['tram', { car: 33, sec: 5 }],   // 悉尼轻轨实为低地板电车
+    'dl-tram3000': ['tram', { car: 15, sec: 1, floor: 0.5, w: 2.4 }], 'dl-tram-dl6wa': ['tram', { car: 26, sec: 3, w: 2.5 }],   // 大连百年老电车与现代低地板有轨电车
     'sg-cx100': ['apm', {}], 'sg-crystal': ['apm', {}],   // 新加坡轻轨：胶轮全自动车
     'sy-millennium': ['deck2', {}], 'sy-waratah': ['deck2', {}],
     'ld-steam': ['steam', {}],
