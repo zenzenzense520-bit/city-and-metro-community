@@ -140,7 +140,7 @@
       CM.MAPS.tutorial ? h('button', { class: 'start-learn', onclick: function () { self.showMapSelect('tutorial'); } }, ic('help', 16), h('span', null, '第一次玩？先试试'), h('b', null, '新手教程 · 青湾'), ic('chev', 14)) : null,
       !storageOk ? h('div', { class: 'callout bad', style: { marginTop: '14px' } }, ic('error'), h('div', { class: 'ct' }, '当前浏览器禁止本地存储，进度将无法自动保存。')) : null,
       h('div', { class: 'start-foot' }, '规划地铁、改变出行、塑造城市。', h('br'),
-        h('b', null, '非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐）'), ' · 原作者 ',
+        h('b', null, '非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波）'), ' · 原作者 ',
         h('a', { href: 'https://github.com/VinsonFung', target: '_blank', rel: 'noopener noreferrer' }, 'VinsonFung'), ' · ',
         h('a', { href: 'https://city-and-metro.pages.dev', target: '_blank', rel: 'noopener noreferrer' }, '原版游戏网站'), ' · ',
         h('a', { href: 'https://github.com/VinsonFung/city-and-metro', target: '_blank', rel: 'noopener noreferrer' }, '原始仓库'), h('br'),

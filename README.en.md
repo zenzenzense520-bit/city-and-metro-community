@@ -1,6 +1,6 @@
-# City & Metro · Community Mod (Lanzhou, Moscow, Dalian & Urumqi)
+# City & Metro · Community Mod (Lanzhou, Moscow, Dalian, Urumqi, Xi'an, Jinan & Ningbo)
 
-> **Non-Commercial Community Modification Notice**: This repository is a non-commercial community mod based on [VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro) (v3.6.0, Original Author: [VinsonFung](https://github.com/VinsonFung), Copyright © 2026 VinsonFung), adding **Lanzhou (2000)**, **Moscow (1970)**, **Dalian (2000)**, and **Urumqi (2000)** while preserving the original Non-Commercial Use License 1.0 ([LICENSE.txt](./LICENSE.txt)) and OpenStreetMap ODbL 1.0 notices ([THIRD_PARTY_NOTICES.txt](./THIRD_PARTY_NOTICES.txt)).  
+> **Non-Commercial Community Modification Notice**: This repository is a non-commercial community mod based on [VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro) (v3.6.0, Original Author: [VinsonFung](https://github.com/VinsonFung), Copyright © 2026 VinsonFung), adding **Lanzhou (2000)**, **Moscow (1970)**, **Dalian (2000)**, **Urumqi (2000)**, **Xi'an (2000)**, **Jinan (2000)**, and **Ningbo (2000)** while preserving the original Non-Commercial Use License 1.0 ([LICENSE.txt](./LICENSE.txt)) and OpenStreetMap ODbL 1.0 notices ([THIRD_PARTY_NOTICES.txt](./THIRD_PARTY_NOTICES.txt)).  
 > **[Play Community Mod Online](https://zenzenzense520-bit.github.io/city-and-metro-community/)** · [Original Online Edition](https://city-and-metro.pages.dev) · [Original Repository](https://github.com/VinsonFung/city-and-metro)
 
 [简体中文](./README.md) · [繁體中文](./README.zh-TW.md) · **English**

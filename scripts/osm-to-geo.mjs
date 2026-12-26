@@ -795,6 +795,51 @@ const CITIES = {
       return raw;
     },
   },
+  xa: {
+    id: 'xa',
+    title: '西安',
+    W: 200,
+    H: 176,
+    ZONE: 4,
+    proj: { lon0: 108.64, lat0: 34.50, kx: 366.87, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
+  jn: {
+    id: 'jn',
+    title: '济南',
+    W: 196,
+    H: 176,
+    ZONE: 4,
+    proj: { lon0: 116.76, lat0: 36.90, kx: 356.07, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
+  nb: {
+    id: 'nb',
+    title: '宁波',
+    W: 220,
+    H: 160,
+    ZONE: 4,
+    proj: { lon0: 121.37, lat0: 30.05, kx: 385.07, ky: 444.1 },
+    coastal: true,
+    seaName: '东海与杭州湾',
+    landCheck: [29.8730, 121.5580], // 天一广场（陆地参考校验点）
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
 };
 
 function getBBox(cfg, padDeg = 0.015) {
@@ -1143,8 +1188,9 @@ out geom qt;`);
       let nm = cfg.pickName(t);
       if (!nm) continue;
       if (kind === 0) {
+        nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|暂缓开通|施工中)\s*[）)]\s*/g, '').trim();
         nm = nm.replace(/(地铁站|轨道交通站)$/, '').trim() || nm;
-        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|东站|西站|南站|北站|河港站)$/.test(nm)) {
+        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|东站|西站|南站|北站|河港站)$/.test(nm)) {
           nm = nm.slice(0, -1);
         }
       }
@@ -1190,7 +1236,7 @@ out geom qt;`);
 
 const targets = process.argv.slice(2);
 if (!targets.length) {
-  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo|dl|ur> [...]');
+  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo|dl|ur|xa|jn|nb> [...]');
   process.exit(1);
 }
 for (const id of targets) {

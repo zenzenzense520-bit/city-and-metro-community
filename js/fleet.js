@@ -186,6 +186,19 @@
     M({ id: 'ur-a1', maps: ['ur'], name: '乌鲁木齐地铁 1 号线防寒抗风沙 A 型车', short: '乌鲁木齐 1 号线 A 型', from: 2017, to: 9999, cap: 310, price: 420, ops: 0.89, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0088ce' }, desc: '中车株机针对西北极寒与风沙气候研制的 6 节 A 型车，配备防寒密封与双层电加热玻璃' }),
     M({ id: 'ur-a2', maps: ['ur'], name: '乌鲁木齐地铁 2 号线 A 型车', short: '乌鲁木齐 2 号线 A 型', from: 2021, to: 9999, cap: 310, price: 430, ops: 0.87, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#e4002b' }, desc: '面向高铁乌鲁木齐站与老城骨干换乘走廊的新一代 6 节节能 A 型列车' }),
     M({ id: 'ur-fast', maps: ['ur'], name: '乌鲁木齐机场与米东快线列车', short: '天山快线', from: 2018, to: 9999, cap: 260, price: 460, ops: 0.90, life: 35, max: 6, kmh: 120, look: 'future', lookX: { band: '#00a651' }, desc: '最高 120 km/h 的市域快线列车，高效衔接国际机场北航站区、高铁片区与米东新城' }),
+    // 西安（社区扩展）：古都干线 B 型车、机场快车、8 号环线全自动 A 型车与西咸快线
+    M({ id: 'xa-b2', maps: ['xa'], name: '西安地铁 B 型车（1、2、3 号线）', short: '西安 B 型', from: 2010, to: 9999, cap: 255, price: 370, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#e4002b' }, desc: '2011 年 2 号线通车时的 6 节不锈钢 B 型车，1、2、3 号线干线主力车型' }),
+    M({ id: 'xa-b14', maps: ['xa'], name: '西安地铁 14 号线机场快车（100 km/h）', short: '机场快车', from: 2019, to: 9999, cap: 250, price: 420, ops: 0.88, life: 35, max: 6, kmh: 100, look: 'paint', lookX: { band: '#1e88e5' }, desc: '串联咸阳国际机场、西安北站与十四运奥体中心的 100 km/h 机场与港务快线 B 型车' }),
+    M({ id: 'xa-auto16', maps: ['xa'], name: '西安西咸市域快线列车（16 号线）', short: '西咸快线', from: 2022, to: 9999, cap: 260, price: 450, ops: 0.85, life: 35, max: 6, kmh: 120, look: 'paint', lookX: { band: '#5a52a5' }, desc: '最高 120 km/h 的西咸新区市域快线车辆，适合跨沣河、跨渭河大站距高速通勤' }),
+    M({ id: 'xa-a8', maps: ['xa'], name: '西安地铁 8 号环线全自动 A 型车', short: '8 号环线 A 型', from: 2023, to: 9999, cap: 310, price: 460, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#f39c12' }, desc: '西安首条大环线 8 号线采用的全自动无人驾驶 6 节 A 型车，大运量、高节能' }),
+    // 济南（社区扩展）：100 km/h 泉城 B 型车、经十路全自动 A 型车与跨黄临空快线
+    M({ id: 'jn-b1', maps: ['jn'], name: '济南地铁 B 型车（1、2、3 号线）', short: '济南 B 型', from: 2018, to: 9999, cap: 255, price: 380, ops: 0.89, life: 35, max: 6, kmh: 100, look: 'whiteNew', lookX: { band: '#0072bc' }, desc: '中车四方研制的 100 km/h 6 节 B 型车，兼顾长清、城东与遥墙机场快速通行' }),
+    M({ id: 'jn-fast', maps: ['jn'], name: '济南跨黄与临空市域快车', short: '泉城快线', from: 2021, to: 9999, cap: 260, price: 460, ops: 0.87, life: 35, max: 6, kmh: 120, look: 'paint', lookX: { band: '#f5b800' }, desc: '最高 120 km/h 的市域快线列车，高效串联主城、黄河北岸起步区与遥墙国际机场' }),
+    M({ id: 'jn-a4', maps: ['jn'], name: '济南地铁 4 号线全自动 A 型车', short: '经十路 A 型', from: 2023, to: 9999, cap: 310, price: 440, ops: 0.84, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#009e49' }, desc: '专为经十路超大客流走廊打造的全自动 6 节大运量 A 型列车，减振降噪保泉' }),
+    // 宁波（社区扩展）：三江 B 型车、5 号线全自动无人驾驶列车与北仑港城快线
+    M({ id: 'nb-b1', maps: ['nb'], name: '宁波轨道交通 B 型车（1、2、3 号线）', short: '宁波 B 型', from: 2013, to: 9999, cap: 255, price: 375, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0072bc' }, desc: '2014 年 1 号线通车时的 6 节不锈钢 B 型车，流线车头融入三江海浪线条' }),
+    M({ id: 'nb-fast', maps: ['nb'], name: '宁波港城市域快线列车（北仑·宁奉）', short: '港城快线', from: 2019, to: 9999, cap: 260, price: 450, ops: 0.87, life: 35, max: 6, kmh: 120, look: 'paint', lookX: { band: '#f39800' }, desc: '最高 120 km/h 的市域快线列车，适合东部新城至北仑深水港与奉化方向高速通勤' }),
+    M({ id: 'nb-auto5', maps: ['nb'], name: '宁波地铁 5 号线全自动列车（GoA4）', short: '5 号线全自动', from: 2021, to: 9999, cap: 260, price: 440, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#1b3d8f' }, desc: '浙江省首条全自动无人驾驶地铁线路采用的新一代节能 6 节 B 型列车' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
