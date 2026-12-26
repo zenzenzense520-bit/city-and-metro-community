@@ -1,6 +1,6 @@
-**[点击一键在线游玩 · 城市与地铁（社区扩展版：兰州 · 莫斯科 · 大连 · 乌鲁木齐 · 西安 · 济南 · 宁波）](https://zenzenzense520-bit.github.io/city-and-metro-community/)**
+**[点击一键在线游玩 · 城市与地铁（社区扩展版：10 座社区城市）](https://zenzenzense520-bit.github.io/city-and-metro-community/)**
 
-# 城市与地铁 — 非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波）
+# 城市与地铁 — 非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波、沈阳、长春、哈尔滨）
 
 > **社区修改版声明（必读）**
 > 本项目是基于原版 v3.6.0 网页版制作的**非商业社区修改版**，并非原作者官方发布，遵守原版非商业使用许可并独立部署：
@@ -8,13 +8,13 @@
 > - 原版游戏网站：[城市与地铁](https://city-and-metro.pages.dev)
 > - 原始仓库：[VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro)
 > - 许可协议：完整保留原版 [非商业使用许可证 1.0（LICENSE.txt）](LICENSE.txt) 与 [第三方资料与许可（THIRD_PARTY_NOTICES.txt）](THIRD_PARTY_NOTICES.txt)，**严禁任何商业变现、收费、广告、赞助或商业托管**。
-> - 地理数据声明：原版与本社区版新增城市（`js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`）均基于 OpenStreetMap 数据预处理，继续按 [ODbL 1.0](licenses/ODbL-1.0.txt) 提供（`© OpenStreetMap 贡献者`）。
+> - 地理数据声明：原版与本社区版新增城市（`js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`）均基于 OpenStreetMap 数据预处理，继续按 [ODbL 1.0](licenses/ODbL-1.0.txt) 提供（`© OpenStreetMap 贡献者`）。
 
 ---
 
 ## 本社区修改版新增内容
 
-完全对齐原版「地理底图 + 时空演化 + 本地经营 + 交通模拟」四层架构，在保留原版全部 23 张地图（22 座真实城市 + 青湾教程）的前提下，新增 **7 座** 极具空间与交通辨识度的真实城市（总计 **30 张地图**）：
+完全对齐原版「地理底图 + 时空演化 + 本地经营 + 交通模拟」四层架构，在保留原版全部 23 张地图（22 座真实城市 + 青湾教程）的前提下，新增 **10 座** 极具空间与交通辨识度的真实城市（总计 **33 张地图**）：
 
 ### 1. 兰州 · 2000（`lz`）
 - **地理格局**：45 km × 28 km（180×112 格，250 m/格），完整呈现“两山夹一河”（南侧皋兰山、北侧白塔山与九州台、黄河穿城而过）的东西狭长带状河谷。
@@ -51,6 +51,21 @@
 - **特色机制**：无地铁开局、三江口密集过江与甬江口轮渡走廊、天一阁与老外滩文保及水岸转型、东部新城与南部商务区双核成长、北仑深水港与镇海临港产业集聚、图内栎社国际机场（T1/T2 扩建）、2013 杭甬高铁宁波站重开与南缘奉化市域接驳。
 - **本地内容**：3 款本地车型（宁波 B 型、120 km/h 港城快线、5 号线全自动 GoA4 列车）、11 项历史任务、3 项动态任务与 2 项专题场景（跨江连三江口 / 东部新城与北仑大港快线）。
 
+### 8. 沈阳 · 2000（`sn`）
+- **地理格局**：48 km × 42 km（192×168 格，250 m/格），北起沈北蒲河大学城、南抵桃仙国际机场与浑南全运新城、西含铁西经开区与中德装备园、东至东陵公园与世博园，浑河穿城而过。
+- **特色机制**：无地铁开局、**铁西老工业区“东搬西建”产业大迁徙**、2006 沈阳世博会与 2013 第十二届全运会双场馆盛会、**2013 年解锁浑南现代有轨电车（`tram` 制式）**、沈阳故宫与清二陵文保、图内桃仙国际机场（06/24 跑道 + T1/T2/T3 3D 航站楼）与三座高铁/铁路大站联动。
+- **本地内容**：4 款本地车型（沈阳防寒 B 型、浑南现代有轨电车、9/10 号线新 B 型、100 km/h 盛京快线）、11 项历史任务、3 项动态任务与 2 项专题场景（跨浑河直通全运新城 / 铁西老工业区新生）。
+
+### 9. 长春 · 2000（`cc`）
+- **地理格局**：44 km × 40 km（176×160 格，250 m/格），纵贯伊通河，涵盖新民大街历史老城、一汽国际汽车城、高新南区硅谷、南部新城、净月潭国家森林公园、长影世纪城与国家级长春新区北湖科技开发区。
+- **特色机制**：支持 **地铁 + 54 路百年有轨电车/轻轨（`tram` 制式）** 2000 年起协同开局、一汽汽车城与中车长客轨道客车集群、新民大街与长影历史风貌保护、2007 第六届亚冬会、2012 哈大高铁长春西站与 2005 龙嘉国际机场东缘接驳。
+- **本地内容**：4 款本地车型（54 路百年复古电车、中车长客 3 号线低地板轻轨车、长春高寒 B 型车、6 号线全自动列车）、11 项历史任务、3 项动态任务与 2 项专题场景（一汽与红旗街双轨联运 / 致敬 3 号线直抵净月潭）。
+
+### 10. 哈尔滨 · 2000（`hb`）
+- **地理格局**：40 km × 40 km（160×160 格，250 m/格），宽阔松花江分隔道里中央大街/道外中华巴洛克/南岗哈工大/香坊三大动力/平房航空城与江北太阳岛、冰雪大世界、国家级哈尔滨新区及江北大学城。
+- **特色机制**：无地铁开局、**极寒松花江穿江高寒地铁**、**专属节庆「哈尔滨国际冰雪节」**（每年 1 月 5 日亮灯放烟花）、中央大街与中华巴洛克历史保护、2009 第二十四届世界大冬会与 2025 第九届亚冬会双冬会接驳、哈大/哈齐高铁四站格局与西缘太平国际机场接驳。
+- **本地内容**：3 款极寒防冻车型（-38°C 1 号线高寒 B 型、2 号线穿江智能 B 型、3 号环线新一代高寒 B 型）、11 项历史任务、3 项动态任务与 2 项专题场景（26 km+ 亚洲最北地铁大环线 / 下穿松花江直抵冰雪大世界）。
+
 ---
 
 ## 本地运行与构建验证
@@ -60,15 +75,15 @@
    ```bash
    node scripts/build.mjs
    node scripts/verify-game.mjs --dist
-   node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb
+   node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb
    node scripts/test-city-balance.mjs
    ```
 3. **复用 OSM 地理预处理脚本**：
    ```bash
-   node scripts/osm-to-geo.mjs lz mo dl ur xa jn nb
+   node scripts/osm-to-geo.mjs lz mo dl ur xa jn nb sn cc hb
    ```
 
 ## 版权与第三方声明
 
 - 原版游戏代码、界面、模拟核心与自有资产：`Copyright © 2026 VinsonFung. All rights reserved.`，详见 [LICENSE.txt](LICENSE.txt)。
-- 社区新增城市脚本与数据声明遵循同一非商业使用原则，地理底图数据（含 `js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`）来自 OpenStreetMap（`© OpenStreetMap 贡献者`），遵循 [ODbL 1.0](licenses/ODbL-1.0.txt)，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+- 社区新增城市脚本与数据声明遵循同一非商业使用原则，地理底图数据（含 `js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`）来自 OpenStreetMap（`© OpenStreetMap 贡献者`），遵循 [ODbL 1.0](licenses/ODbL-1.0.txt)，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。

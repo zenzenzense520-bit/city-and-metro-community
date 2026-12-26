@@ -199,6 +199,20 @@
     M({ id: 'nb-b1', maps: ['nb'], name: '宁波轨道交通 B 型车（1、2、3 号线）', short: '宁波 B 型', from: 2013, to: 9999, cap: 255, price: 375, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0072bc' }, desc: '2014 年 1 号线通车时的 6 节不锈钢 B 型车，流线车头融入三江海浪线条' }),
     M({ id: 'nb-fast', maps: ['nb'], name: '宁波港城市域快线列车（北仑·宁奉）', short: '港城快线', from: 2019, to: 9999, cap: 260, price: 450, ops: 0.87, life: 35, max: 6, kmh: 120, look: 'paint', lookX: { band: '#f39800' }, desc: '最高 120 km/h 的市域快线列车，适合东部新城至北仑深水港与奉化方向高速通勤' }),
     M({ id: 'nb-auto5', maps: ['nb'], name: '宁波地铁 5 号线全自动列车（GoA4）', short: '5 号线全自动', from: 2021, to: 9999, cap: 260, price: 440, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#1b3d8f' }, desc: '浙江省首条全自动无人驾驶地铁线路采用的新一代节能 6 节 B 型列车' }),
+    // 沈阳（社区扩展）：东北首条地铁防寒 B 型车、浑南现代有轨电车与机场快线
+    M({ id: 'sn-b1', maps: ['sn'], name: '沈阳地铁 B 型防寒列车（1、2 号线）', short: '沈阳 B 型', from: 2009, to: 9999, cap: 255, price: 370, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d9272e' }, desc: '中国东北首条地铁 1 号线与 2 号线采用的 6 节防寒不锈钢 B 型车，适应零下 30°C 冬季运营' }),
+    M({ id: 'sn-tram', maps: ['sn'], sys: 'tram', name: '沈阳浑南现代有轨电车（中车长客/唐山）', short: '浑南电车', from: 2013, to: 9999, cap: 260, price: 245, ops: 0.88, life: 30, max: 2, kmh: 70, look: 'paint', lookX: { band: '#00a651' }, desc: '2013 年随第十二届全运会投运的 100% 低地板现代铰接有轨电车，覆盖浑南新城、全运村与桃仙机场' }),
+    M({ id: 'sn-b9', maps: ['sn'], name: '沈阳地铁 9/10 号线节能 B 型车', short: '沈阳新 B 型', from: 2018, to: 9999, cap: 260, price: 390, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#0072bc' }, desc: '面向沈阳“双 L”外环线打造的轻量化节能 6 节 B 型车，强化极寒车门防冻与变频空调' }),
+    M({ id: 'sn-fast', maps: ['sn'], name: '沈阳桃仙机场与浑南快线列车', short: '盛京快线', from: 2022, to: 9999, cap: 260, price: 435, ops: 0.84, life: 35, max: 6, kmh: 100, look: 'future', lookX: { band: '#f39800' }, desc: '最高 100 km/h 的新一代防寒快线 B 型车，适合沈阳北站、浑南中央公园至桃仙机场长距离快行' }),
+    // 长春（社区扩展）：百年 54 路复古电车、中国首条轻轨 3 号线电车与中车长客高寒地铁
+    M({ id: 'cc-tram54', maps: ['cc'], sys: 'tram', name: '长春 54 路百年复古有轨电车', short: '54 路老电车', from: 1995, to: 9999, cap: 200, price: 180, ops: 0.96, life: 35, max: 2, kmh: 50, look: 'retro', lookX: { band: '#c83228' }, desc: '自 1941 年驰骋红旗街与春城林荫道的经典木质内饰有轨电车，低造价穿行历史街区' }),
+    M({ id: 'cc-lrv3', maps: ['cc'], sys: 'tram', name: '长春轻轨 3 号线低地板电车（中车长客）', short: '长客轻轨车', from: 2002, to: 9999, cap: 260, price: 240, ops: 0.88, life: 30, max: 2, kmh: 70, look: 'whiteNew', lookX: { band: '#009e49' }, desc: '2002 年中国大陆首条现代轻轨采用的中车长客 70% 低地板铰接电车，胜任高寒地面与高架运营' }),
+    M({ id: 'cc-b1', maps: ['cc'], name: '长春地铁 1/2 号线高寒 B 型车（中车长客）', short: '长春高寒 B 型', from: 2016, to: 9999, cap: 255, price: 385, ops: 0.88, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#d9272e' }, desc: '中车长客本土研制的“小雪豹”高寒 6 节 B 型车，配备低温蓄电池与车厢电伴热系统' }),
+    M({ id: 'cc-auto6', maps: ['cc'], name: '长春地铁 6 号线全自动智能列车', short: '6 号线全自动', from: 2023, to: 9999, cap: 265, price: 440, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#f37021' }, desc: '串联一汽汽车城、南部新城与长影世纪城的新一代 GoA4 全自动防寒智能列车' }),
+    // 哈尔滨（社区扩展）：零下 38°C 极寒防冻 B 型车与 3 号环线新一代高寒车
+    M({ id: 'hb-b1', maps: ['hb'], name: '哈尔滨地铁 1 号线极寒防冻 B 型车（-38°C）', short: '冰城高寒 B 型', from: 2012, to: 9999, cap: 255, price: 390, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d9272e' }, desc: '中国首款通过零下 38°C 极寒试验的 6 节防冻 B 型车，采用耐寒制动与全车电暖系统' }),
+    M({ id: 'hb-b2', maps: ['hb'], name: '哈尔滨地铁 2 号线穿江智能 B 型车', short: '冰城 2 号线 B 型', from: 2020, to: 9999, cap: 260, price: 415, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#009e49' }, desc: '为下穿松花江、直通冰雪大世界与江北大学城研制的 6 节高寒节能 B 型列车' }),
+    M({ id: 'hb-b3', maps: ['hb'], name: '哈尔滨地铁 3 号环线新一代高寒 B 型车', short: '冰城环线 B 型', from: 2023, to: 9999, cap: 265, price: 430, ops: 0.83, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#f39800' }, desc: '配属亚洲最北地铁大环线 3 号线的全新防寒降噪 6 节 B 型列车，兼顾大客流冰雪季与日常环网' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
@@ -224,6 +238,8 @@
     'pa-tfs': ['tram', { car: 29, sec: 3, floor: 0.45, w: 2.3 }], 'pa-citadis302': ['tram', { car: 33, sec: 5, w: 2.4 }], 'pa-citadis402': ['tram', { car: 43, sec: 7, w: 2.4 }],
     'sy-variotram': ['tram', { car: 29, sec: 5 }], 'sy-urbos': ['tram', { car: 33, sec: 5 }], 'sy-citadis': ['tram', { car: 33, sec: 5 }],   // 悉尼轻轨实为低地板电车
     'dl-tram3000': ['tram', { car: 15, sec: 1, floor: 0.5, w: 2.4 }], 'dl-tram-dl6wa': ['tram', { car: 26, sec: 3, w: 2.5 }],   // 大连百年老电车与现代低地板有轨电车
+    'sn-tram': ['tram', { car: 30, sec: 3, w: 2.6 }],   // 沈阳浑南现代低地板有轨电车
+    'cc-tram54': ['tram', { car: 16, sec: 1, floor: 0.5, w: 2.45 }], 'cc-lrv3': ['tram', { car: 29, sec: 3, w: 2.6 }],   // 长春 54 路百年老电车与 3 号线低地板轻轨电车
     'sg-cx100': ['apm', {}], 'sg-crystal': ['apm', {}],   // 新加坡轻轨：胶轮全自动车
     'sy-millennium': ['deck2', {}], 'sy-waratah': ['deck2', {}],
     'ld-steam': ['steam', {}],

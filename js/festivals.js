@@ -43,6 +43,7 @@
     victoryday: { name: '胜利日', date: RULE.fixed(5, 9), win: [-1, 0], fw: [0], deco: ['lights'], tip: '5 月 9 日胜利日，今晚莫斯科河畔放礼花' },
     moscowday: { name: '莫斯科城市日', date: RULE.firstSatSept, win: [0, 1], fw: [0], deco: ['lights'], tip: '九月初的莫斯科城市日，全城亮起彩灯，晚上河边放烟花' },
     ruxmas: { name: '东正教圣诞与新年', date: RULE.fixed(1, 7), win: [-6, 1], fw: [], deco: ['lights', 'tree'], tip: '市中心立起新年冷杉树，街上挂满彩灯' },
+    icefest: { name: '哈尔滨国际冰雪节', date: RULE.fixed(1, 5), win: [0, 14], fw: [0], deco: ['lights', 'tree'], tip: '1 月 5 日哈尔滨国际冰雪节开幕，全城冰灯彩灯齐亮，今晚松花江畔放烟花' },
   };
   const F = CM.Festivals = { CAT: CAT };
   // 当天在过的节日：[{ id, c, off（距节日当天的天数）, fw（今天放烟花） }]

@@ -840,6 +840,48 @@ const CITIES = {
       return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
     },
   },
+  sn: {
+    id: 'sn',
+    title: '沈阳',
+    W: 192,
+    H: 168,
+    ZONE: 4,
+    proj: { lon0: 123.16, lat0: 41.97, kx: 331.16, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
+  cc: {
+    id: 'cc',
+    title: '长春',
+    W: 176,
+    H: 160,
+    ZONE: 4,
+    proj: { lon0: 125.08, lat0: 44.06, kx: 320.10, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
+  hb: {
+    id: 'hb',
+    title: '哈尔滨',
+    W: 160,
+    H: 160,
+    ZONE: 4,
+    proj: { lon0: 126.38, lat0: 45.93, kx: 309.89, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return (tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim();
+    },
+  },
 };
 
 function getBBox(cfg, padDeg = 0.015) {
@@ -1185,10 +1227,12 @@ out geom qt;`);
       } else if (['suburb', 'town', 'borough', 'district'].includes(t.place)) kind = 2;
       else if (['quarter', 'neighbourhood', 'village'].includes(t.place)) kind = 3;
       if (kind < 0) continue;
+      if (t.railway === 'subway_entrance') continue;
       let nm = cfg.pickName(t);
       if (!nm) continue;
       if (kind === 0) {
-        nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|暂缓开通|施工中)\s*[）)]\s*/g, '').trim();
+        if (/[A-Z]\d?口$/.test(nm)) continue;
+        nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|未开放|暂缓开通|施工中)\s*[）)]\s*/g, '').trim();
         nm = nm.replace(/(地铁站|轨道交通站)$/, '').trim() || nm;
         if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|东站|西站|南站|北站|河港站)$/.test(nm)) {
           nm = nm.slice(0, -1);
@@ -1236,7 +1280,7 @@ out geom qt;`);
 
 const targets = process.argv.slice(2);
 if (!targets.length) {
-  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo|dl|ur|xa|jn|nb> [...]');
+  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo|dl|ur|xa|jn|nb|sn|cc|hb> [...]');
   process.exit(1);
 }
 for (const id of targets) {
