@@ -1,6 +1,6 @@
-**[点击一键在线游玩 · 城市与地铁（社区扩展版：13 座社区城市）](https://zenzenzense520-bit.github.io/city-and-metro-community/)**
+**[点击一键在线游玩 · 城市与地铁（社区扩展版：16 座社区城市）](https://zenzenzense520-bit.github.io/city-and-metro-community/)**
 
-# 城市与地铁 — 非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波、沈阳、长春、哈尔滨、釜山、大阪、圣彼得堡）
+# 城市与地铁 — 非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波、沈阳、长春、哈尔滨、釜山、大阪、圣彼得堡、高雄、长沙、温州）
 
 > **社区修改版声明（必读）**
 > 本项目是基于原版 v3.6.0 网页版制作的**非商业社区修改版**，并非原作者官方发布，遵守原版非商业使用许可并独立部署：
@@ -8,13 +8,13 @@
 > - 原版游戏网站：[城市与地铁](https://city-and-metro.pages.dev)
 > - 原始仓库：[VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro)
 > - 许可协议：完整保留原版 [非商业使用许可证 1.0（LICENSE.txt）](LICENSE.txt) 与 [第三方资料与许可（THIRD_PARTY_NOTICES.txt）](THIRD_PARTY_NOTICES.txt)，**严禁任何商业变现、收费、广告、赞助或商业托管**。
-> - 地理数据声明：原版与本社区版新增城市（`js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`）均基于 OpenStreetMap 数据预处理，继续按 [ODbL 1.0](licenses/ODbL-1.0.txt) 提供（`© OpenStreetMap 贡献者`）。
+> - 地理数据声明：原版与本社区版新增城市（`js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`、`js/geo_kh.js`、`js/geo_cs.js`、`js/geo_wz.js`）均基于 OpenStreetMap 数据预处理，继续按 [ODbL 1.0](licenses/ODbL-1.0.txt) 提供（`© OpenStreetMap 贡献者`）。
 
 ---
 
 ## 本社区修改版新增内容
 
-完全对齐原版「地理底图 + 时空演化 + 本地经营 + 交通模拟」四层架构，在保留原版全部 23 张地图（22 座真实城市 + 青湾教程）的前提下，新增 **13 座** 极具空间与交通辨识度的真实城市（总计 **36 张地图**）：
+完全对齐原版「地理底图 + 时空演化 + 本地经营 + 交通模拟」四层架构，在保留原版全部 23 张地图（22 座真实城市 + 青湾教程）的前提下，新增 **16 座** 极具空间与交通辨识度的真实城市（总计 **39 张地图**）：
 
 ### 1. 兰州 · 2000（`lz`）
 - **地理格局**：45 km × 28 km（180×112 格，250 m/格），完整呈现“两山夹一河”（南侧皋兰山、北侧白塔山与九州台、黄河穿城而过）的东西狭长带状河谷。
@@ -81,6 +81,21 @@
 - **特色机制**：开局接管 **1 号线基洛夫—维堡线与 2 号线莫斯科—彼得格勒线核心段（18 站）**、**地铁 + 百年有轨电车（`tram` 制式）**、世界最深地铁与涅瓦河跨河穿岛高造价、冬宫/涅瓦大街世界遗产历史中心严控高架、1991 转型紧缩与 1998 卢布 `1000:1` 货币改值、2003 建城 300 周年与 2018 俄罗斯世界杯、瓦西里岛海滨填海与拉赫塔中心、图内普尔科沃机场（1973 “五杯”老楼 + 2013 新航站楼）与专属节庆「红帆节（白夜庆典）」。
 - **本地内容**：6 款本地车型（列宁格勒 Em 型、81-717 编号车、涅瓦、波罗的海人、LM-68M 经典电车与「金翅雀」现代有轨电车）、11 项历史任务、3 项动态任务与 2 项专题场景（跨涅瓦河连通瓦西里岛 / 历史中心 65% 高密度覆盖）。
 
+### 14. 高雄 · 1995（`kh`）
+- **地理格局**：28 km × 34 km（112×136 格，250 m/格），真实呈现台湾海峡与高雄港海岸线、旗津沙洲半岛、爱河与高屏溪、寿山与半屏山，涵盖盐埕前金新兴老城、三多 85 大楼与亚洲新湾区、农十六巨蛋、左营、凤山卫武营、楠梓桥头冈山与小港国际机场。
+- **特色机制**：无捷运开局（新台币记账）、**捷运 + 2015 解锁亚洲首条无架空线环状轻轨（`tram` 制式）**、老港区转型亚洲新湾区（驳二/展览馆/流行音乐中心/旅运中心）、2007 台湾高铁左营站与 2018 台铁市区地下化、2009 高雄世界运动会与莫拉克台风、楠梓原炼油厂转型半导体 S 廊带、鼓山—旗津渡轮、图内高雄（小港）国际机场（09/27 跑道 + 3D 国内/国际航厦）与专属节庆「高雄爱河灯会」。
+- **本地内容**：4 款本土车型（红橘线西门子电联车、新一代节能电联车、CAF Urbos 3 与 Citadis 无架空线轻轨电车）、11 项历史任务、3 项动态任务与 2 项专题场景（美丽岛十字成网 / 修通旗津跨港通道）。
+
+### 15. 长沙 · 2000（`cs`）
+- **地理格局**：43 km × 31 km（172×124 格，250 m/格），完整呈现“山水洲城”——宽阔湘江与江心橘子洲、浏阳河、捞刀河与岳麓山，覆盖五一广场 IFS、河西大学城、国家级湖南湘江新区（梅溪湖/滨江金融/大王山）、高铁武广新城、马栏山 V 谷、星沙经开区与黄花国际机场。
+- **特色机制**：无地铁开局、**地铁 + 2016 解锁中国首条自主商业中低速磁浮快线（`lrt` 制式，最高 140 km/h）**、下穿橘子洲跨湘江高造价隧道、2009 武广高铁与 2014 沪昆高铁长沙南站十字枢纽、2015 湘江新区与 2018 网红星城文旅大爆发、图内黄花国际机场（三条平行跑道 + T1/T2 及 2026 五指廊 T3“长沙之星”3D 航站楼）与专属节庆「橘子洲焰火晚会」。
+- **本地内容**：5 款本土车型（中车株机 B 型车、6 号线大运量 A 型车、永磁节能 B 型车、中低速磁浮 1.0/2.0 快车）、11 项历史任务、3 项动态任务与 2 项专题场景（下穿橘子洲跨湘江 / 空铁磁浮直通黄花机场）。
+
+### 16. 温州 · 2000（`wz`）
+- **地理格局**：40 km × 37 km（160×148 格，250 m/格），真实还原“七山二水一分田”——东海温州湾海岸线、浩荡瓯江与江心屿/灵昆岛、飞云江与市区腹地大罗山、三垟湿地，涵盖鹿城老城、滨江商务区、瓯海温州南站与茶山大学城、龙湾机场与奥体、永嘉瓯北与温州北站、乐清柳市与瑞安主城。
+- **特色机制**：无地铁开局、**地铁 + 2015 解锁全国制式创新 140–160 km/h 市域铁路 S 线（`rapid` 制式）**、大罗山绕山/穿山与跨瓯江口/飞云江工程、2008 龙湾滨海与 2012 瓯江口东海围垦成陆、2009 温州南站与 2024 杭温高铁温州北站双高铁门户、2011 民间借贷风波紧缩与金融改革、2023 亚运会温州分赛区、安澜与江心屿渡轮、图内龙湾国际机场（03/21 跑道 + T1/海鸥展翼 T2 3D 航站楼）与专属节庆「温州拦街福」。
+- **本地内容**：4 款本土车型（温州城区 B 型车、新一代 GoA4 列车、S1 线 140 km/h 交流市域 D 型动车组与 S2 线 160 km/h 提速动车组）、11 项历史任务、3 项动态任务与 2 项专题场景（市域快轨飞跃瓯江 / 绕行大罗山连空港）。
+
 ---
 
 ## 本地运行与构建验证
@@ -90,15 +105,15 @@
    ```bash
    node scripts/build.mjs
    node scripts/verify-game.mjs --dist
-   node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb bs os pb
+   node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz
    node scripts/test-city-balance.mjs
    ```
 3. **复用 OSM 地理预处理脚本**：
    ```bash
-   node scripts/osm-to-geo.mjs lz mo dl ur xa jn nb sn cc hb bs os pb
+   node scripts/osm-to-geo.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz
    ```
 
 ## 版权与第三方声明
 
 - 原版游戏代码、界面、模拟核心与自有资产：`Copyright © 2026 VinsonFung. All rights reserved.`，详见 [LICENSE.txt](LICENSE.txt)。
-- 社区新增城市脚本与数据声明遵循同一非商业使用原则，地理底图数据（含 `js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`）来自 OpenStreetMap（`© OpenStreetMap 贡献者`），遵循 [ODbL 1.0](licenses/ODbL-1.0.txt)，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+- 社区新增城市脚本与数据声明遵循同一非商业使用原则，地理底图数据（含 `js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`、`js/geo_kh.js`、`js/geo_cs.js`、`js/geo_wz.js`）来自 OpenStreetMap（`© OpenStreetMap 贡献者`），遵循 [ODbL 1.0](licenses/ODbL-1.0.txt)，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。

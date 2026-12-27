@@ -49,6 +49,9 @@
     busanfw: { name: '釜山国际烟花节', date: RULE.lastSatOct, win: [0, 0], fw: [0], deco: ['lights'], tip: '十月底的釜山国际烟花节，今晚广安里与海湾上空放烟花' },
     tenjin: { name: '天神祭', date: RULE.fixed(7, 25), win: [-1, 0], fw: [0], deco: ['lantern'], tip: '大阪三大祭之一的天神祭，街边挂起红灯笼，今晚大川河畔放奉纳花火' },
     scarletsails: { name: '红帆节（白夜庆典）', date: RULE.lastSatJune, win: [-1, 0], fw: [0], deco: ['lights'], tip: '圣彼得堡白夜季的红帆节，全城亮起彩灯，今晚涅瓦河畔放烟花' },
+    khlove: { name: '高雄爱河灯会', date: function (y) { return RULE.lantern(y) - 2 * DAY; }, win: [-2, 3], fw: [0], deco: ['fanous', 'lights'], tip: '爱河两岸点亮水岸花灯，今晚爱河湾上空放烟花' },
+    csfireworks: { name: '橘子洲焰火晚会', date: RULE.fixed(5, 1), win: [0, 1], fw: [0], deco: ['lights'], tip: '五一假期橘子洲头上演主题烟花秀，今晚湘江上空放烟花' },
+    wzlanjiefu: { name: '温州拦街福', date: function (y) { return RULE.lunarNY(y) + 29 * DAY; }, win: [-1, 1], fw: [0], deco: ['lantern'], tip: '农历二月初一温州千年民俗“拦街福”，五马老街挂满红灯笼，今晚瓯江畔放烟花' },
   };
   const F = CM.Festivals = { CAT: CAT };
   // 当天在过的节日：[{ id, c, off（距节日当天的天数）, fw（今天放烟花） }]

@@ -728,7 +728,27 @@ const TRAD_SIMP_PAIRS = [
   ['岡', '冈'], ['団', '团'], ['堅', '坚'], ['詰', '诘'], ['勢', '势'], ['売', '卖'], ['恵', '惠'], ['姫', '姬'],
   ['針', '针'], ['鳥', '鸟'], ['湊', '凑'], ['聯', '联'], ['壇', '坛'], ['跡', '迹'], ['曽', '曾'], ['鐵', '铁'],
 ];
-const TRAD_SIMP_MAP = new Map(TRAD_SIMP_PAIRS.filter(([a]) => a.length === 1));
+const TRAD_SIMP_MAP = new Map();
+try {
+  const cn2tPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../js/vendor/opencc/cn2t.js');
+  const cn2tSrc = await fs.readFile(cn2tPath, 'utf8');
+  const mod = { exports: {} };
+  (new Function('module', 'exports', cn2tSrc))(mod, mod.exports);
+  const O = mod.exports;
+  for (const str of [O.Locale?.from?.cn?.[0]?.[1], ...(O.Locale?.to?.tw || []).flat()]) {
+    if (typeof str !== 'string') continue;
+    for (const pair of str.split('|')) {
+      const [simp, trad] = pair.split(' ');
+      if (simp && trad && [...simp].length === 1 && [...trad].length === 1 && simp !== trad && !TRAD_SIMP_MAP.has(trad)) {
+        TRAD_SIMP_MAP.set(trad, simp);
+      }
+    }
+  }
+} catch { /* fallback to built-in pairs */ }
+for (const [a, b] of TRAD_SIMP_PAIRS) if (a.length === 1) TRAD_SIMP_MAP.set(a, b);
+for (const [a, b] of [['臺', '台'], ['裡', '里'], ['裏', '里'], ['後', '后'], ['麵', '面'], ['發', '发'], ['鐘', '钟'], ['鍾', '钟'], ['雲', '云'], ['於', '于'], ['為', '为'], ['與', '与'], ['遊', '游'], ['製', '制'], ['歷', '历'], ['曆', '历'], ['複', '复'], ['準', '准'], ['術', '术'], ['餘', '余'], ['衝', '冲'], ['彙', '汇'], ['鬆', '松'], ['鬱', '郁'], ['穀', '谷'], ['禦', '御'], ['徵', '征'], ['係', '系'], ['祇', '只'], ['乾', '干'], ['範', '范'], ['採', '采'], ['闢', '辟'], ['託', '托'], ['岡', '冈'], ['崗', '岗'], ['鹽', '盐'], ['營', '营'], ['鳳', '凤'], ['凱', '凯'], ['衛', '卫'], ['駁', '驳'], ['軟', '软'], ['體', '体'], ['館', '馆'], ['驛', '驿'], ['寮', '寮'], ['峯', '峰']]) {
+  TRAD_SIMP_MAP.set(a, b);
+}
 function toSimp(s) {
   if (!s) return '';
   let out = '';
@@ -1331,6 +1351,55 @@ const CITIES = {
       return translateRu(raw);
     },
   },
+  kh: {
+    id: 'kh',
+    title: '高雄',
+    W: 112,
+    H: 136,
+    ZONE: 4,
+    proj: { lon0: 120.20, lat0: 22.81, kx: 409.85, ky: 444.1 },
+    coastal: true,
+    seaName: '台湾海峡与高雄港',
+    landCheck: [22.6314, 120.3019], // 美丽岛/高雄车站（陆地参考校验点）
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      const raw = (tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim();
+      return toSimp(raw);
+    },
+  },
+  cs: {
+    id: 'cs',
+    title: '长沙',
+    W: 172,
+    H: 124,
+    ZONE: 4,
+    proj: { lon0: 112.81, lat0: 28.32, kx: 391.42, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  wz: {
+    id: 'wz',
+    title: '温州',
+    W: 160,
+    H: 148,
+    ZONE: 4,
+    proj: { lon0: 120.55, lat0: 28.10, kx: 392.34, ky: 444.1 },
+    coastal: true,
+    seaName: '东海与温州湾',
+    landCheck: [28.0150, 120.6550], // 五马街老城（陆地参考校验点）
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
 };
 
 function getBBox(cfg, padDeg = 0.015) {
@@ -1677,7 +1746,8 @@ out geom qt;`);
       let kind = -1;
       if (t.station === 'subway' || t.subway === 'yes') kind = 0;
       else if (t.railway === 'station' || t.railway === 'halt') {
-        if (t.station === 'light_rail' || t.station === 'monorail') kind = 0;
+        const netOp = (t.network || '') + ' ' + (t.operator || '');
+        if (t.station === 'light_rail' || t.station === 'monorail' || t.station === 'maglev' || t.light_rail === 'yes' || t.monorail === 'yes' || /高雄捷运|高雄捷運|温州轨道|溫州軌道|长沙磁浮|長沙磁浮/.test(netOp)) kind = 0;
         else kind = 1;
       } else if (['suburb', 'town', 'borough', 'district'].includes(t.place)) kind = 2;
       else if (['quarter', 'neighbourhood', 'village'].includes(t.place)) kind = 3;
@@ -1686,10 +1756,10 @@ out geom qt;`);
       let nm = cfg.pickName(t);
       if (!nm) continue;
       if (kind === 0) {
-        if (/[A-Z]\d?口$/.test(nm) || /(?:中学校|小学校|高等学校)$/.test(nm)) continue;
-        nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|未开放|暂缓开通|施工中)\s*[）)]\s*/g, '').trim();
-        nm = nm.replace(/(地铁站|轨道交通站)$/, '').trim() || nm;
-        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|东站|西站|南站|北站|河港站|釜山站|大阪站)$/.test(nm)) {
+        if (/[A-Z]\d?口$/.test(nm) || /(?:中学校|小学校|高等学校|厂房)$/.test(nm) || /^\d+#/.test(nm) || /^[A-Z]区$/.test(nm)) continue;
+        nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|未开放|暂未开通|暂缓开通|施工中|预留)\s*[）)]\s*/g, '').trim();
+        nm = nm.replace(/(地铁站|轨道交通站|捷运站)$/, '').trim() || nm;
+        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站)$/.test(nm)) {
           nm = nm.slice(0, -1);
         }
       }

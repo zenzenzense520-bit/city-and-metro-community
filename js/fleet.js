@@ -234,6 +234,22 @@
     M({ id: 'pb-baltiets', maps: ['pb'], name: '81-725「波罗的海人」（Балтиец）', short: '波罗的海人', from: 2022, to: 9999, cap: 300, price: 465, ops: 0.82, life: 35, max: 8, kmh: 90, look: 'future', lookX: { band: '#d52b1e' }, desc: '十月工厂为圣彼得堡 1 号红线与新线打造的新一代宽门静音列车，显著提升大客流上下车效率' }),
     M({ id: 'pb-lm68', maps: ['pb'], sys: 'tram', name: '列宁格勒 LM-68M 经典有轨电车（ЛМ-68М）', short: 'LM-68M 电车', from: 1970, to: 2005, cap: 165, price: 175, ops: 0.98, life: 35, max: 2, kmh: 55, look: 'classicLine', lookX: { body: '#b83228', band: '#f2e8cf' }, desc: '彼得堡电车修理厂制造的传奇车型，红奶油涂装穿行瓦西里岛、彼得格勒岛与大住区' }),
     M({ id: 'pb-chizhik', maps: ['pb'], sys: 'tram', name: '圣彼得堡「金翅雀」现代电车（Чижик）', short: '金翅雀电车', from: 2018, to: 9999, cap: 280, price: 260, ops: 0.85, life: 35, max: 2, kmh: 70, look: 'paint', lookX: { body: '#7cb518', band: '#20262b' }, desc: '绿黑亮色双头全低地板三模块现代有轨电车，自拉多加站高密度接驳城东大住区' }),
+    // 高雄（社区扩展）：红橘线西门子电联车、新一代节能车与无架空线环状轻轨电车
+    M({ id: 'kh-m1', maps: ['kh'], name: '高雄捷运红橘线电联车（西门子）', short: '红橘线电联车', from: 2005, to: 2022, cap: 265, price: 420, ops: 0.91, life: 35, max: 6, kmh: 80, look: 'steel', lookX: { band: '#e20b65' }, desc: '2008 年高雄捷运红橘双线通车时引进的西门子不锈钢高运量电联车，流线车头配红橘色带' }),
+    M({ id: 'kh-m2', maps: ['kh'], name: '高雄捷运新一代节能电联车', short: '高雄新电联车', from: 2020, to: 9999, cap: 275, price: 440, ops: 0.84, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#faa73f' }, desc: '面向红线冈山延伸与都会黄线打造的低能耗变频电联车，配备宽门与动态到站屏' }),
+    M({ id: 'kh-lrt1', maps: ['kh'], sys: 'tram', name: '高雄环状轻轨电车（CAF Urbos 3）', short: '环状轻轨一期', from: 2015, to: 9999, cap: 250, price: 290, ops: 0.87, life: 30, max: 2, kmh: 70, look: 'whiteNew', lookX: { band: '#7cbd52' }, desc: '亚洲首条全线无架空线现代轻轨列车，利用车站超级电容快速充电，白绿清新涂装穿梭亚洲新湾区' }),
+    M({ id: 'kh-lrt2', maps: ['kh'], sys: 'tram', name: '高雄环状轻轨二期电车（阿尔斯通 Citadis）', short: '环状轻轨二期', from: 2019, to: 9999, cap: 260, price: 310, ops: 0.84, life: 30, max: 2, kmh: 70, look: 'future', lookX: { band: '#4caf50' }, desc: '配备全低地板五模块车体与电池储能系统的第二代无架空线轻轨列车，助力环状轻轨全线成圆' }),
+    // 长沙（社区扩展）：中车株机 B 型车、6 号线大运量 A 型车、永磁节能 B 型车与中低速磁浮 1.0/2.0 快车
+    M({ id: 'cs-b1', maps: ['cs'], name: '长沙地铁 B 型车（1、2 号线，中车株机）', short: '长沙 B 型', from: 2012, to: 9999, cap: 255, price: 375, ops: 0.89, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#00a0e9' }, desc: '湖南本土中车株机研制的 6 节不锈钢 B 型车，承担穿橘子洲跨湘江与五一商圈大客流' }),
+    M({ id: 'cs-a6', maps: ['cs'], name: '长沙地铁 6 号线大运量 A 型车', short: '长沙 A 型', from: 2020, to: 9999, cap: 315, price: 430, ops: 0.85, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#005bac' }, desc: '长沙首款大运量 6 节 A 型列车，直通麓谷、五一商圈与黄花国际机场' }),
+    M({ id: 'cs-b5', maps: ['cs'], name: '长沙地铁永磁节能 B 型车', short: '长沙永磁 B 型', from: 2022, to: 9999, cap: 260, price: 410, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#da291c' }, desc: '采用新一代永磁同步牵引系统的节能环保 6 节 B 型车，显著降低星城高频加密运营能耗' }),
+    M({ id: 'cs-maglev1', maps: ['cs'], sys: 'lrt', name: '长沙中低速磁浮 1.0 列车（中车株机）', short: '磁浮 1.0', from: 2016, to: 9999, cap: 185, price: 320, ops: 0.86, life: 30, max: 3, kmh: 100, look: 'whiteNew', lookX: { band: '#f06a00' }, desc: '中国首条完全自主知识产权的商业运营中低速磁浮列车，无接触悬浮、低噪节能，最高 100 km/h' }),
+    M({ id: 'cs-maglev2', maps: ['cs'], sys: 'lrt', name: '长沙中低速磁浮 2.0 提速列车（140 km/h）', short: '磁浮 2.0', from: 2020, to: 9999, cap: 195, price: 365, ops: 0.83, life: 30, max: 5, kmh: 140, look: 'future', lookX: { band: '#e4002b' }, desc: '中国自主研制的第二代中低速磁浮快车，最高时速跃升至 140 km/h，进一步缩短长沙南站至黄花机场行程' }),
+    // 温州（社区扩展）：城区 B 型车、全自动列车与全国首创 140–160 km/h 市域铁路 D 型动车组
+    M({ id: 'wz-b1', maps: ['wz'], name: '温州轨道交通城区 B 型车', short: '温州 B 型', from: 2015, to: 9999, cap: 255, price: 380, ops: 0.89, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#f39800' }, desc: '面向鹿城老城、瓯海与滨江高密度客流设计的 6 节不锈钢 B 型地铁列车' }),
+    M({ id: 'wz-b2', maps: ['wz'], name: '温州地铁新一代 GoA4 列车', short: '温州全自动', from: 2023, to: 9999, cap: 265, price: 430, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#7b4397' }, desc: '具备全自动运行与节能变频牵引的城区 M 线新一代 6 节列车' }),
+    M({ id: 'wz-sd1', maps: ['wz'], sys: 'rapid', name: '温州市域铁路 S1 线 D 型动车组（中车四方）', short: 'S1 市域 D 型', from: 2015, to: 9999, cap: 230, price: 440, ops: 0.88, life: 35, max: 8, kmh: 140, look: 'whiteNew', lookX: { band: '#0072bc' }, desc: '中国首款交流 25kV 市域 D 型动车组，最高 140 km/h，兼顾高速快行与公交化大开度车门' }),
+    M({ id: 'wz-sd2', maps: ['wz'], sys: 'rapid', name: '温州市域铁路 S2 线提速市域动车组（160 km/h）', short: 'S2 市域快车', from: 2022, to: 9999, cap: 235, price: 475, ops: 0.85, life: 35, max: 8, kmh: 160, look: 'future', lookX: { band: '#e4002b' }, desc: '面向跨瓯江、飞云江长距离走廊升级的新一代市域 D 型动车组，最高时速 160 km/h' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
@@ -263,6 +279,9 @@
     'cc-tram54': ['tram', { car: 16, sec: 1, floor: 0.5, w: 2.45 }], 'cc-lrv3': ['tram', { car: 29, sec: 3, w: 2.6 }],   // 长春 54 路百年老电车与 3 号线低地板轻轨电车
     'bs-lrt4': ['apm', {}], 'bs-bgl': ['lrv', { car: 27, sec: 2, panto: false }],   // 釜山 4 号线无人胶轮车与釜山—金海第三轨轻电铁
     'pb-lm68': ['tram', { car: 15, sec: 1, floor: 0.5, w: 2.5 }], 'pb-chizhik': ['tram', { car: 33, sec: 3, w: 2.5 }],   // 圣彼得堡 LM-68M 与金翅雀有轨电车
+    'kh-lrt1': ['tram', { car: 34, sec: 5, panto: false }], 'kh-lrt2': ['tram', { car: 33, sec: 5, panto: false }],   // 高雄环状轻轨：全线无架空线超级电容电车
+    'cs-maglev1': ['lrv', { car: 16, sec: 1, panto: false, cab: 'round' }], 'cs-maglev2': ['lrv', { car: 16, sec: 1, panto: false, cab: 'round' }],   // 长沙中低速磁浮快车
+    'wz-sd1': ['metro', { panto: true }], 'wz-sd2': ['metro', { panto: true }],   // 温州市域铁路 25kV 交流动车组
     'sg-cx100': ['apm', {}], 'sg-crystal': ['apm', {}],   // 新加坡轻轨：胶轮全自动车
     'sy-millennium': ['deck2', {}], 'sy-waratah': ['deck2', {}],
     'ld-steam': ['steam', {}],

@@ -29,8 +29,11 @@ js/geo_sn.js (Shenyang, community extension via Overpass),
 js/geo_cc.js (Changchun, community extension via Overpass),
 js/geo_hb.js (Harbin, community extension via Overpass),
 js/geo_bs.js (Busan, community extension via Overpass with coastline data),
-js/geo_os.js (Osaka, community extension via Overpass with coastline data)
-and js/geo_pb.js (Saint Petersburg, community extension via Overpass with coastline data)
+js/geo_os.js (Osaka, community extension via Overpass with coastline data),
+js/geo_pb.js (Saint Petersburg, community extension via Overpass with coastline data),
+js/geo_kh.js (Kaohsiung, community extension via Overpass with coastline data),
+js/geo_cs.js (Changsha, community extension via Overpass)
+and js/geo_wz.js (Wenzhou, community extension via Overpass with coastline data)
 contain preprocessed OpenStreetMap geographic data, including waterways, roads,
 railways, green areas, boundaries and place names.
 That database remains available under ODbL 1.0. The game's non-commercial
