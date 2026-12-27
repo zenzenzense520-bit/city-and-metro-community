@@ -213,6 +213,27 @@
     M({ id: 'hb-b1', maps: ['hb'], name: '哈尔滨地铁 1 号线极寒防冻 B 型车（-38°C）', short: '冰城高寒 B 型', from: 2012, to: 9999, cap: 255, price: 390, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d9272e' }, desc: '中国首款通过零下 38°C 极寒试验的 6 节防冻 B 型车，采用耐寒制动与全车电暖系统' }),
     M({ id: 'hb-b2', maps: ['hb'], name: '哈尔滨地铁 2 号线穿江智能 B 型车', short: '冰城 2 号线 B 型', from: 2020, to: 9999, cap: 260, price: 415, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#009e49' }, desc: '为下穿松花江、直通冰雪大世界与江北大学城研制的 6 节高寒节能 B 型列车' }),
     M({ id: 'hb-b3', maps: ['hb'], name: '哈尔滨地铁 3 号环线新一代高寒 B 型车', short: '冰城环线 B 型', from: 2023, to: 9999, cap: 265, price: 430, ops: 0.83, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#f39800' }, desc: '配属亚洲最北地铁大环线 3 号线的全新防寒降噪 6 节 B 型列车，兼顾大客流冰雪季与日常环网' }),
+    // 釜山（社区扩展）：1–3 号线中大型地铁车、4 号线无人胶轮轻轨（K-AGT）与釜山—金海轻电铁
+    M({ id: 'bs-1000', maps: ['bs'], name: '釜山地铁 1000 系（1 号线）', short: '1000 系', from: 1983, to: 2018, cap: 255, price: 370, ops: 0.98, life: 35, max: 8, kmh: 80, look: 'steel', lookX: { band: '#f06a00' }, desc: '1985 年 1 号线通车时现代精工制造的 8 节不锈钢列车，车身饰有醒目的釜山橙色色带' }),
+    M({ id: 'bs-2000', maps: ['bs'], name: '釜山地铁 2000 / 3000 系（现代 Rotem）', short: '2000 系', from: 1998, to: 9999, cap: 260, price: 400, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'white', lookX: { band: '#81bf48' }, desc: '2 号线海云台干线与 3 号线使用的交流变频不锈钢列车，6 节编组兼顾干线运量与爬坡' }),
+    M({ id: 'bs-1000n', maps: ['bs'], name: '釜山地铁新一代变频列车（现代 Rotem）', short: '釜山新一代', from: 2016, to: 9999, cap: 270, price: 440, ops: 0.84, life: 35, max: 8, kmh: 80, look: 'whiteNew', lookX: { band: '#f06a00' }, desc: '替换初代 1000 系的新一代节能列车，配备贯通通道与全车电子路线图，适配 1 号线高密度运营' }),
+    M({ id: 'bs-lrt4', maps: ['bs'], sys: 'lrt', name: '釜山 4 号线无人胶轮轻轨（K-AGT）', short: '4 号线 K-AGT', from: 2005, to: 9999, cap: 110, price: 240, ops: 0.86, life: 30, max: 6, kmh: 70, look: 'whiteNew', lookX: { band: '#217dcb' }, desc: '韩国首条全自动无人驾驶胶轮轻轨列车，噪声低、爬坡与小曲线半径通过能力极强' }),
+    M({ id: 'bs-bgl', maps: ['bs'], sys: 'lrt', name: '釜山—金海轻电铁列车（现代 Rotem）', short: '金海轻电铁', from: 2008, to: 9999, cap: 185, price: 280, ops: 0.85, life: 30, max: 2, kmh: 70, look: 'paint', lookX: { band: '#875cac' }, desc: '全自动无人驾驶高架轻轨列车，紫色腰带串联沙上、金海国际机场与金海市区' }),
+    // 大阪（社区扩展）：御堂筋线百年谱系、万博 30 系、2025 世博 400 系与大阪跨座式单轨
+    M({ id: 'os-100', maps: ['os'], name: '大阪市电铁 100 / 500 形（经典车）', short: '100/500 形', from: 1933, to: 1972, cap: 210, price: 180, ops: 1.02, life: 35, max: 8, kmh: 65, look: 'classicLine', lookX: { body: '#6e7377', band: '#d62828' }, desc: '1933 年御堂筋线通车以来的经典全钢地铁车，伴随大阪战后复兴迈入 1960 年代' }),
+    M({ id: 'os-30', maps: ['os'], name: '大阪市营地铁 30 系（1970 万博车）', short: '30 系', from: 1967, to: 1990, cap: 260, price: 290, ops: 0.96, life: 35, max: 10, kmh: 70, look: 'steel', lookX: { band: '#e5171f' }, desc: '为 1970 年大阪世界博览会大批量打造的不锈钢/铝合金主力列车，银色车身配御堂筋赤红带' }),
+    M({ id: 'os-21', maps: ['os'], name: '大阪地铁新 20 系（21–25 系）', short: '新 20 系', from: 1990, to: 2020, cap: 270, price: 370, ops: 0.90, life: 35, max: 10, kmh: 75, look: 'steel', lookX: { band: '#e5171f' }, desc: '1990 年代起统一配属御堂筋、谷町、四桥、中央与千日前五条干线的变频不锈钢车' }),
+    M({ id: 'os-30000', maps: ['os'], name: '大阪地铁 30000 / 30000A 系', short: '30000 系', from: 2009, to: 9999, cap: 275, price: 410, ops: 0.85, life: 35, max: 10, kmh: 80, look: 'whiteNew', lookX: { band: '#e5171f' }, desc: '兼顾大运量 10 节编组与低能耗的现代主力车，服务御堂筋线、谷町线与中央线' }),
+    M({ id: 'os-400', maps: ['os'], name: '大阪地铁 400 系（2025 世博未来型）', short: '400 系', from: 2023, to: 9999, cap: 275, price: 450, ops: 0.82, life: 35, max: 8, kmh: 95, look: 'future', lookX: { band: '#019a66' }, desc: '面向 2025 年大阪·关西世博会梦洲延伸段打造的宇宙飞船造型八角车头旗舰列车' }),
+    M({ id: 'os-mono1000', maps: ['os'], sys: 'mono', name: '大阪单轨电车 1000 系（跨座式单轨）', short: '单轨 1000 系', from: 1990, to: 2018, cap: 145, price: 285, ops: 0.94, life: 35, max: 4, kmh: 75, look: 'white', lookX: { band: '#0068b7' }, desc: '1990 年大阪单轨电车通车时的初代 4 节跨座式单轨车，白蓝涂装纵贯千里丘陵与伊丹机场' }),
+    M({ id: 'os-mono3000', maps: ['os'], sys: 'mono', name: '大阪单轨电车 3000 系（新一代单轨）', short: '单轨 3000 系', from: 2018, to: 9999, cap: 155, price: 330, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#0072ce' }, desc: '配备全景展望车窗与变频节能牵引的新一代大阪单轨车，视野开阔、运行平顺' }),
+    // 圣彼得堡（社区扩展）：列宁格勒 Em 型、瓦贡马什编号车、涅瓦、波罗的海人与百年有轨电车
+    M({ id: 'pb-em', maps: ['pb'], name: '列宁格勒 Em / Ema 型车（Ем）', short: 'Em 型车', from: 1966, to: 1984, cap: 230, price: 200, ops: 1.01, life: 40, max: 8, kmh: 80, look: 'classicLine', lookX: { body: '#24667a', band: '#d6e4ea' }, desc: '为列宁格勒独创的“水平电梯”封闭式屏蔽门车站精准对门而设计的经典深蓝绿钢制列车' }),
+    M({ id: 'pb-717', maps: ['pb'], name: '81-717/714「编号车」（瓦贡马什）', short: '81-717', from: 1978, to: 2013, cap: 260, price: 265, ops: 0.96, life: 35, max: 8, kmh: 80, look: 'paint', lookX: { body: '#1f6fb2', band: '#eef4fa' }, desc: '圣彼得堡本土叶戈罗夫/瓦贡马什工厂大批制造的经典 8 节大运量地铁主力车型' }),
+    M({ id: 'pb-neva', maps: ['pb'], name: '81-556/557/558「涅瓦」（НеВа）', short: '涅瓦', from: 2013, to: 9999, cap: 275, price: 415, ops: 0.86, life: 35, max: 8, kmh: 90, look: 'whiteNew', lookX: { band: '#009e49' }, desc: '瓦贡马什与斯柯达联合研制的轻量化异步牵引列车，广泛运行于过涅瓦河的 3 号绿线' }),
+    M({ id: 'pb-baltiets', maps: ['pb'], name: '81-725「波罗的海人」（Балтиец）', short: '波罗的海人', from: 2022, to: 9999, cap: 300, price: 465, ops: 0.82, life: 35, max: 8, kmh: 90, look: 'future', lookX: { band: '#d52b1e' }, desc: '十月工厂为圣彼得堡 1 号红线与新线打造的新一代宽门静音列车，显著提升大客流上下车效率' }),
+    M({ id: 'pb-lm68', maps: ['pb'], sys: 'tram', name: '列宁格勒 LM-68M 经典有轨电车（ЛМ-68М）', short: 'LM-68M 电车', from: 1970, to: 2005, cap: 165, price: 175, ops: 0.98, life: 35, max: 2, kmh: 55, look: 'classicLine', lookX: { body: '#b83228', band: '#f2e8cf' }, desc: '彼得堡电车修理厂制造的传奇车型，红奶油涂装穿行瓦西里岛、彼得格勒岛与大住区' }),
+    M({ id: 'pb-chizhik', maps: ['pb'], sys: 'tram', name: '圣彼得堡「金翅雀」现代电车（Чижик）', short: '金翅雀电车', from: 2018, to: 9999, cap: 280, price: 260, ops: 0.85, life: 35, max: 2, kmh: 70, look: 'paint', lookX: { body: '#7cb518', band: '#20262b' }, desc: '绿黑亮色双头全低地板三模块现代有轨电车，自拉多加站高密度接驳城东大住区' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
@@ -240,6 +261,8 @@
     'dl-tram3000': ['tram', { car: 15, sec: 1, floor: 0.5, w: 2.4 }], 'dl-tram-dl6wa': ['tram', { car: 26, sec: 3, w: 2.5 }],   // 大连百年老电车与现代低地板有轨电车
     'sn-tram': ['tram', { car: 30, sec: 3, w: 2.6 }],   // 沈阳浑南现代低地板有轨电车
     'cc-tram54': ['tram', { car: 16, sec: 1, floor: 0.5, w: 2.45 }], 'cc-lrv3': ['tram', { car: 29, sec: 3, w: 2.6 }],   // 长春 54 路百年老电车与 3 号线低地板轻轨电车
+    'bs-lrt4': ['apm', {}], 'bs-bgl': ['lrv', { car: 27, sec: 2, panto: false }],   // 釜山 4 号线无人胶轮车与釜山—金海第三轨轻电铁
+    'pb-lm68': ['tram', { car: 15, sec: 1, floor: 0.5, w: 2.5 }], 'pb-chizhik': ['tram', { car: 33, sec: 3, w: 2.5 }],   // 圣彼得堡 LM-68M 与金翅雀有轨电车
     'sg-cx100': ['apm', {}], 'sg-crystal': ['apm', {}],   // 新加坡轻轨：胶轮全自动车
     'sy-millennium': ['deck2', {}], 'sy-waratah': ['deck2', {}],
     'ld-steam': ['steam', {}],

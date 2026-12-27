@@ -41,7 +41,7 @@ const game = C.Game.create({mode:'free',tutorial:true,unlockAll:true,seed:200001
 const {city} = game;
 const data = Object.values(C.MAPS).filter(m=>m.id !== 'tutorial');
 assert.ok(data.every(m => m.data.festivals?.length));
-assert.deepEqual(data.filter(m=>m.data.roadTraffic?.left).map(m=>m.id).sort(), ['hk','ld','sg','sy','tk']);
+assert.deepEqual(data.filter(m=>m.data.roadTraffic?.left).map(m=>m.id).sort(), ['hk','ld','os','sg','sy','tk']);
 C.I18n.apply('en');
 for (const m of C.Fleet.MODELS) {
   assert.doesNotMatch(C.Fleet.sideSVG(m, '#555555', 84), /NaN|undefined/);
@@ -296,7 +296,7 @@ let count=0;
 const link={cls:3,pts:[[0,0],[1,0]]}, agents=Object.create(C.Agents.prototype);
 for (const m of data) {
   C.DATA=m.data;
-  const side=['hk','ld','sg','sy','tk'].includes(m.id)?-1:1;
+  const side=['hk','ld','os','sg','sy','tk'].includes(m.id)?-1:1;
   for(const d of [0,1]) for (const lane of [0,1]) {
     assert.equal(Math.sign(agents.carLane(link,d,lane).pts[0][1]),d?-side:side,m.id);
   }
