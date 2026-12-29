@@ -5,7 +5,7 @@
   const h = U.h, ic = CM.icon;
   const snd = function (name) { if (CM.Sound) CM.Sound.play(name); };
   const LEVEL = ['入门', '普通', '进阶', '挑战'];
-  const REGION_ORDER = ['中国内地', '中国香港', '中国台湾', '日本', '韩国', '新加坡', '法国', '英国', '俄罗斯', '美国', '澳大利亚', '虚构'];
+  const REGION_ORDER = ['中国内地', '中国香港', '中国台湾', '日本', '韩国', '新加坡', '法国', '英国', '德国', '意大利', '俄罗斯', '土耳其', '埃及', '美国', '澳大利亚', '虚构'];
 
   // 公告是否已读（本机记录；无法访问本地存储时视为已读，不打扰）
   const NEWS_KEY = 'cm1.newsSeen';
@@ -140,7 +140,7 @@
       CM.MAPS.tutorial ? h('button', { class: 'start-learn', onclick: function () { self.showMapSelect('tutorial'); } }, ic('help', 16), h('span', null, '第一次玩？先试试'), h('b', null, '新手教程 · 青湾'), ic('chev', 14)) : null,
       !storageOk ? h('div', { class: 'callout bad', style: { marginTop: '14px' } }, ic('error'), h('div', { class: 'ct' }, '当前浏览器禁止本地存储，进度将无法自动保存。')) : null,
       h('div', { class: 'start-foot' }, '规划地铁、改变出行、塑造城市。', h('br'),
-        h('b', null, '非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波、沈阳、长春、哈尔滨、釜山、大阪、圣彼得堡、高雄、长沙、温州）'), ' · 原作者 ',
+        h('b', null, '非商业社区改版'), ' · 原作者 ',
         h('a', { href: 'https://github.com/VinsonFung', target: '_blank', rel: 'noopener noreferrer' }, 'VinsonFung'), ' · ',
         h('a', { href: 'https://city-and-metro.pages.dev', target: '_blank', rel: 'noopener noreferrer' }, '原版游戏网站'), ' · ',
         h('a', { href: 'https://github.com/VinsonFung/city-and-metro', target: '_blank', rel: 'noopener noreferrer' }, '原始仓库'), h('br'),

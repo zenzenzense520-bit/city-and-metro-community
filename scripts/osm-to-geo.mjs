@@ -10,8 +10,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_ROOT = path.resolve(process.env.CM_OSM_CACHE || path.join(os.tmpdir(), 'city-metro-osm-cache'));
 const OVERPASS_ENDPOINTS = [
   'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
-  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
-  'https://overpass-api.de/api/interpreter',
 ];
 
 // 与 js/geo.js 完全一致的编码函数
@@ -928,6 +926,292 @@ function translateJa(tags) {
   return '';
 }
 
+// 旧金山湾区常用英文 -> 简体中文词典
+const SF_DICT = {
+  // 县市与片区
+  'San Francisco': '旧金山', 'City and County of San Francisco': '旧金山',
+  'Oakland': '奥克兰', 'Berkeley': '伯克利', 'Alameda': '阿拉米达', 'Alameda County': '阿拉米达县',
+  'Daly City': '戴利城', 'South San Francisco': '南旧金山', 'San Bruno': '圣布鲁诺', 'Millbrae': '密尔布雷',
+  'Burlingame': '伯灵格姆', 'Colma': '科尔马', 'Pacifica': '帕西菲卡', 'Brisbane': '布里斯班',
+  'Emeryville': '埃默里维尔', 'Piedmont': '皮埃蒙特', 'San Leandro': '圣利安德罗', 'Albany': '奥尔巴尼',
+  'El Cerrito': '埃尔塞里托', 'Richmond': '里士满', 'San Pablo': '圣巴勃罗', 'Orinda': '奥林达',
+  'Sausalito': '索萨利托', 'Marin County': '马林县', 'San Mateo County': '圣马特奥县', 'Contra Costa County': '康特拉科斯塔县',
+  'Chinatown': '唐人街', 'Financial District': '金融区', 'Mission District': '教会区', 'South of Market': '南市场街',
+  'SoMa': '南市场街', 'Fisherman\'s Wharf': '渔人码头', 'Nob Hill': '诺布山', 'Russian Hill': '俄罗斯山',
+  'North Beach': '北滩', 'Pacific Heights': '太平洋高地', 'Marina': '滨海区', 'Presidio': '普雷西迪奥',
+  'Sunset District': '日落区', 'Richmond District': '列治文区', 'Castro': '卡斯特罗', 'Haight-Ashbury': '海特-阿什伯里',
+  'Mission Bay': '教会湾', 'Potrero Hill': '波特雷罗山', 'Bayview': '湾景', 'Hunters Point': '猎人角',
+  'Treasure Island': '金银岛', 'Yerba Buena Island': '耶尔巴布埃纳岛', 'Alcatraz Island': '恶魔岛',
+  // BART 与主要轨道车站
+  'Embarcadero': '内河码头', 'Montgomery Street': '蒙哥马利街', 'Montgomery St.': '蒙哥马利街',
+  'Powell Street': '鲍威尔街', 'Powell St.': '鲍威尔街', 'Civic Center/UN Plaza': '市政中心', 'Civic Center': '市政中心',
+  '16th Street Mission': '16 街教会区', '24th Street Mission': '24 街教会区', 'Glen Park': '格伦公园', 'Balboa Park': '巴尔博亚公园',
+  'San Francisco International Airport': '旧金山国际机场', 'SFO': '旧金山国际机场',
+  'West Oakland': '西奥克兰', '12th Street Oakland City Center': '奥克兰市中心 12 街', '12th St. Oakland City Center': '奥克兰市中心 12 街',
+  'Oakland City Center - 12th Street': '奥克兰市中心 12 街',
+  '19th Street Oakland': '奥克兰 19 街', '19th St. Oakland': '奥克兰 19 街', 'MacArthur': '麦克阿瑟',
+  'Lake Merritt': '梅里特湖', 'Fruitvale': '水果谷', 'Coliseum': '体育馆', 'Oakland International Airport': '奥克兰国际机场',
+  'Bay Fair': '湾景广场', 'Oakland-Jack London Square': '杰克伦敦广场', 'Oakland-Coliseum/Airport': '奥克兰体育馆站',
+  'Ashby': '阿什比', 'Downtown Berkeley': '伯克利市中心', 'North Berkeley': '北伯克利',
+  'El Cerrito Plaza': '埃尔塞里托广场', 'El Cerrito del Norte': '北埃尔塞里托', 'Rockridge': '罗克里奇',
+  'San Francisco 4th and King Street': '旧金山 4 街国王街站', 'San Francisco 4th & King Street': '旧金山 4 街国王街站', '4th and King': '旧金山 4 街国王街站', '4th & King': '旧金山 4 街国王街站',
+  'Union Square/Market Street': '联合广场', 'Yerba Buena/Moscone': '莫斯康中心', 'UCSF/Chase Center': '大通中心（UCSF）', 'S.F. State': '旧金山州立大学',
+  '22nd Street': '22 街', 'Bayshore': '湾岸', 'Van Ness': '范内斯', 'Church': '教堂街', 'Forest Hill': '森林山', 'West Portal': '西门',
+  // 水域、大桥、干道与公园
+  'San Francisco Bay': '旧金山湾', 'Golden Gate Bridge': '金门大桥', 'San Francisco–Oakland Bay Bridge': '海湾大桥',
+  'San Francisco-Oakland Bay Bridge': '海湾大桥', 'Golden Gate Park': '金门公园', 'Lake Merritt': '梅里特湖',
+  'Market Street': '市场街', 'Van Ness Avenue': '范内斯大道', 'Geary Boulevard': '吉里大道', 'Mission Street': '教会街',
+  'Twin Peaks': '双子峰', 'Mount Sutro': '苏特罗山', 'San Bruno Mountain': '圣布鲁诺山', 'Tilden Regional Park': '蒂尔登公园',
+};
+
+function translateSf(tags) {
+  const raw = (tags.name || '').trim();
+  const base = raw.replace(/\s+(?:BART\s+)?Station$/i, '').trim();
+  if (SF_DICT[raw]) return SF_DICT[raw];
+  if (SF_DICT[base]) return SF_DICT[base];
+  const zh = (tags['name:zh-Hans'] || tags['name:zh'] || '').trim();
+  if (zh) return toSimp(zh);
+  return base || raw;
+}
+
+// 开罗常用阿拉伯语/英语 -> 简体中文词典
+const CR_DICT = {
+  // 省、区与片区
+  'Cairo': '开罗', 'Cairo Governorate': '开罗省', 'Giza': '吉萨', 'Giza Governorate': '吉萨省',
+  'Qalyubia': '盖卢比尤省', 'Al Qalyubiyah': '盖卢比尤省',
+  'Zamalek': '扎马雷克', 'Downtown Cairo': '开罗市中心', 'Garden City': '花园城', 'Maadi': '马阿迪',
+  'Heliopolis': '赫利奥波利斯', 'Nasr City': '纳斯尔城', 'New Cairo': '新开罗', 'Fifth Settlement': '第五定居点',
+  'Helwan': '赫勒万', 'Shubra': '舒卜拉', 'Shubra El Kheima': '舒卜拉海迈', 'Shubra El-Kheima': '舒卜拉海迈',
+  'Dokki': '多基', 'Mohandessin': '穆罕迪辛', 'Agouza': '阿古扎', 'Imbaba': '因巴巴', 'Bulaq': '布拉克',
+  'Abbassia': '阿巴西亚', 'Old Cairo': '老开罗', 'Mokattam': '穆盖塔姆', 'El Marg': '迈尔季', 'Al-Marg': '迈尔季',
+  'Ain Shams': '艾因夏姆斯', 'Matariya': '马塔里耶', 'Zeitoun': '宰通', 'Nozha': '努兹哈',
+  'Al-Haram': '金字塔区', 'Haram': '金字塔区', 'Faisal': '费萨尔', 'Rod El Farag': '罗德法拉格',
+  // 开罗地铁 1/2/3/4 号线与铁路核心站
+  'Sadat': '萨达特（解放广场）', 'Al-Shohadaa': '烈士站（拉美西斯）', 'El Shohadaa': '烈士站（拉美西斯）', 'Ramses': '拉美西斯站',
+  'Cairo': '开罗站', 'Nasser': '纳赛尔', 'Attaba': '阿塔巴', 'Orabi': '奥拉比', 'Ghamra': '加姆拉',
+  'El-Demerdash': '德迈尔达什', 'Manshiet El-Sadr': '曼希亚特萨德尔', 'Kobri El-Qobba': '库布里库巴',
+  'Hammamat El-Qobba': '库巴浴场', 'Saray El-Qobba': '库巴宫', 'Hadayeq El-Zaitoun': '宰通花园',
+  'Helmeyet El-Zaitoun': '宰通赫勒米亚', 'El-Matareyya': '马塔里耶', 'New El-Marg': '新迈尔季',
+  'Saad Zaghloul': '萨阿德·扎格卢勒', 'Al-Sayeda Zeinab': '赛义达·宰纳布', 'El-Malek El-Saleh': '马利克萨利赫',
+  'Mar Girgis': '圣乔治（老开罗）', 'El-Zahraa': '扎赫拉', 'Dar El-Salam': '达累斯萨拉姆', 'Hadayek El-Maadi': '马阿迪花园',
+  'Sakanat El-Maadi': '马阿迪住宅', 'Tora El-Balad': '托拉', 'Kozzika': '科齐卡', 'Tora El-Asmant': '托拉水泥',
+  'El-Maasara': '马阿萨拉', 'Hadayek Helwan': '赫勒万花园', 'Wadi Hof': '瓦迪霍夫', 'Helwan University': '赫勒万大学',
+  'Opera': '开罗歌剧院', 'Cairo University': '开罗大学', 'El-Bohooth': '研究中心', 'Faisal': '费萨尔', 'Omm El-Masryeen': '埃及之母',
+  'Sakiat Mekki': '萨基亚特梅基', 'El-Mounib': '穆尼卜', 'Mohamed Naguib': '穆罕默德·纳吉布',
+  'Masarra': '马萨拉', 'St. Teresa': '圣特蕾莎', 'Khalafawy': '哈拉法维', 'Mezallat': '迈扎拉特', 'Kolleyyet El-Zeraa': '农学院',
+  'Bab El-Shaaria': '巴布沙里亚', 'El-Geish': '军队广场', 'Fair Zone': '国际展区', 'Cairo Stadium': '开罗体育场',
+  'Koleyet El-Banat': '女子学院', 'Al-Ahram': '金字塔大道', 'Haroun': '哈伦', 'Heliopolis Square': '赫利奥波利斯广场',
+  'Alf Maskan': '千屋广场', 'El-Shams Club': '太阳俱乐部', 'El-Nozha': '努兹哈', 'Hisham Barakat': '希沙姆·巴拉卡特',
+  'Qobaa': '库巴', 'Omar Ibn El-Khattab': '奥马尔·伊本·哈塔卜', 'El-Haykestep': '海克斯特普', 'Adly Mansour': '阿德利·曼苏尔',
+  'Maspero': '马斯佩罗', 'Safaa Hegazy': '萨法·赫加齐（扎马雷克）', 'Kit Kat': '基特卡特', 'Sudan': '苏丹街',
+  'Tawfikia': '陶菲基亚', 'Wadi El Nile': '尼罗河谷', 'Gamat El Dowal': '阿盟大街', 'Boulak El Dakrour': '布拉克达克鲁尔',
+  'Rod El Farag Corridor': '罗德法拉格走廊', 'Cairo International Airport': '开罗国际机场',
+  'Shobra Al-Kheima': '舒卜拉海迈', 'Al-Mounib': '穆尼卜', 'Sayyeda Zeinab': '赛义达·宰纳布', 'Al-Malek Al-Saleh': '马利克萨利赫',
+  'Al-Zahraa': '扎赫拉', 'Dar Al-Salam': '达累斯萨拉姆', 'Hadayeq El-Maadi': '马阿迪花园', 'Thakanat El-Maadi': '马阿迪住宅',
+  'Al-Maasara': '马阿萨拉', 'Hadayeq Helwan': '赫勒万花园', 'Ain Helwan': '艾因赫勒万', 'Behooth': '研究中心',
+  'Omm El Misryeen': '埃及之母', 'Massara': '马萨拉', 'Rawd El-Farag': '罗德法拉格', 'Sainte Teresa': '圣特蕾莎',
+  'Al-Khalafawy': '哈拉法维', 'Al-Mezallat': '迈扎拉特', 'Koliet El-Zeraa': '农学院', 'Bab el Shaaria': '巴布沙里亚',
+  'El Geish': '军队广场', 'Abdou Pasha': '阿卜杜帕夏', 'Al-Demerdash': '德迈尔达什', 'Manshiet Al-Sadr': '曼希亚特萨德尔',
+  'Kobri Al-Qobba': '库布里库巴', 'Hammamat Al-Qobba': '库巴浴场', 'Saray Al-Qobba': '库巴宫', 'Hadayeq Al-Zaitoun': '宰通花园',
+  'Helmeyet Al-Zaitoun': '宰通赫勒米亚', 'Ezbet en Nakhl': '棕榈村', 'Al Marj': '迈尔季', 'Cairo Fairground': '国际展区',
+  'Stadium': '开罗体育场', 'Al-Azhar University': '爱资哈尔大学', 'Koleyet El Banat subway': '女子学院', 'Al Ahram': '金字塔大道',
+  'El Shams Club': '太阳俱乐部', 'El Nozha': '努兹哈', 'Hesham Barakat': '希沙姆·巴拉卡特', 'Qubaa': '库巴',
+  'Omar Ebn Elkhatab': '奥马尔·伊本·哈塔卜', 'El Haykestep': '海克斯特普', 'Masbero': '马斯佩罗', 'Kit-kat': '基特卡特',
+  'Al-Tawfikia': '陶菲基亚', 'Wadi El Nil': '尼罗河谷', 'Gamet El Dowel': '阿盟大街', 'Bulaq El-Dakroor': '布拉克达克鲁尔',
+  'Bashteel': '巴什提尔（上埃及站）', 'Upper Egypt train': '上埃及火车站', 'Giza Railway': '吉萨火车站',
+  'TB1': '开罗机场 T1', 'TB2 & TB3': '开罗机场 T2/T3', 'Air Mall': '机场商业中心',
+  'One Ninety (1 - 90)': '新开罗 90 街', 'El Narges': '纳尔吉斯（新开罗）', 'Moushir Tantawi': '坦塔维元帅轴线',
+  // 水系与公园
+  'Nile': '尼罗河', 'River Nile': '尼罗河', 'Nile River': '尼罗河', 'Al-Azhar Park': '爱资哈尔公园',
+};
+
+function translateCr(tags) {
+  const en = (tags['name:en'] || tags['int_name'] || '').trim();
+  const raw = (tags.name || '').trim();
+  const cleanEn = en.replace(/\s+(?:Metro\s+)?Station$/i, '').trim();
+  if (CR_DICT[en]) return CR_DICT[en];
+  if (CR_DICT[cleanEn]) return CR_DICT[cleanEn];
+  if (CR_DICT[raw]) return CR_DICT[raw];
+  const zh = (tags['name:zh-Hans'] || tags['name:zh'] || '').trim();
+  if (zh && !/[\u0600-\u06FF]/.test(zh)) return toSimp(zh);
+  if (cleanEn) return cleanEn;
+  if (raw && !/[\u0600-\u06FF]/.test(raw)) return raw;
+  return raw;
+}
+
+// 柏林常用德文 -> 简体中文词典
+const BL_DICT = {
+  // 12 个行政区（Bezirke）
+  'Mitte': '米特区', 'Friedrichshain-Kreuzberg': '腓特烈斯海因-克罗伊茨贝格',
+  'Pankow': '潘科区', 'Charlottenburg-Wilmersdorf': '夏洛滕堡-维尔默斯多夫',
+  'Spandau': '斯潘道区', 'Steglitz-Zehlendorf': '施泰格利茨-采伦多夫',
+  'Tempelhof-Schöneberg': '滕珀尔霍夫-舍讷贝格', 'Neukölln': '新克尔恩区',
+  'Treptow-Köpenick': '特雷普托-克佩尼克', 'Marzahn-Hellersdorf': '马尔灿-黑勒斯多夫',
+  'Lichtenberg': '利希滕贝格区', 'Reinickendorf': '赖尼肯多夫区',
+  'Schönefeld': '舍讷费尔德', 'Potsdam': '波茨坦', 'Teltow': '特尔托',
+  // 核心 U-Bahn / S-Bahn / 铁路枢纽
+  'Berlin Hauptbahnhof': '柏林中央车站', 'Berlin Hbf': '柏林中央车站',
+  'Alexanderplatz': '亚历山大广场', 'Berlin Alexanderplatz': '亚历山大广场', 'Brandenburger Tor': '勃兰登堡门',
+  'Potsdamer Platz': '波茨坦广场', 'Berlin Potsdamer Platz': '波茨坦广场',
+  'Friedrichstraße': '腓特烈大街', 'Berlin Friedrichstraße': '腓特烈大街',
+  'Zoologischer Garten': '动物园站', 'Berlin Zoologischer Garten': '动物园站',
+  'Ostbahnhof': '柏林东站', 'Berlin Ostbahnhof': '柏林东站', 'Südkreuz': '南十字站', 'Berlin Südkreuz': '南十字站',
+  'Gesundbrunnen': '格宗德布鲁嫩', 'Berlin Gesundbrunnen': '格宗德布鲁嫩',
+  'Ostkreuz': '东十字站', 'Berlin Ostkreuz': '东十字站', 'Westkreuz': '西十字站',
+  'Spandau': '斯潘道', 'Berlin-Spandau': '斯潘道', 'Rathaus Spandau': '斯潘道市政厅', 'Altstadt Spandau': '斯潘道老城',
+  'Kurfürstendamm': '选帝侯大街', 'Wittenbergplatz': '维滕贝格广场', 'Nollendorfplatz': '诺伦多夫广场',
+  'Gleisdreieck': '三角轨道站', 'Möckernbrücke': '默克恩桥', 'Hallesches Tor': '哈勒门',
+  'Kottbusser Tor': '科特布斯门', 'Schlesisches Tor': '西里西亚门', 'Warschauer Straße': '华沙大街',
+  'Hermannplatz': '赫尔曼广场', 'Hermannstraße': '赫尔曼大街', 'Neukölln': '新克尔恩', 'Rudow': '鲁道',
+  'Mehringdamm': '梅林坝', 'Tempelhof': '滕珀尔霍夫', 'Alt-Mariendorf': '老马林多夫', 'Innsbrucker Platz': '因斯布鲁克广场',
+  'Rathaus Steglitz': '施泰格利茨市政厅', 'Krumme Lanke': '克鲁默兰克', 'Fehrbelliner Platz': '费尔贝林广场',
+  'Ernst-Reuter-Platz': '恩斯特·罗伊特广场', 'Theodor-Heuss-Platz': '特奥多尔·霍伊斯广场', 'Olympia-Stadion': '奥林匹克体育场', 'Olympiastadion': '奥林匹克体育场',
+  'Ruhleben': '鲁勒本', 'Jungfernheide': '荣弗恩海德', 'Berlin Jungfernheide': '荣弗恩海德',
+  'Kurt-Schumacher-Platz': '库尔特·舒马赫广场', 'Alt-Tegel': '老泰格尔', 'Tegel': '泰格尔',
+  'Wittenau': '维特瑙', 'Osloer Straße': '奥斯陆大街', 'Leopoldplatz': '利奥波德广场', 'Wedding': '韦丁',
+  'Schönhauser Allee': '舍恩豪泽大道', 'Pankow': '潘科', 'Vinetastraße': '维内塔大街', 'Eberswalder Straße': '埃伯斯瓦尔德大街',
+  'Rosenthaler Platz': '罗森塔尔广场', 'Weinmeisterstraße': '酒师街', 'Oranienburger Tor': '奥拉宁堡门',
+  'Stadtmitte': '市中心', 'Kochstraße': '科赫大街（查理检查站）', 'Kochstraße/Checkpoint Charlie': '科赫大街（查理检查站）', 'Checkpoint Charlie': '查理检查站',
+  'Unter den Linden': '菩提树下大街', 'Museumsinsel': '博物馆岛', 'Rotes Rathaus': '红色市政厅', 'Bundestag': '联邦议院',
+  'Jannowitzbrücke': '扬诺维茨桥', 'Frankfurter Tor': '法兰克福门', 'Frankfurter Allee': '法兰克福大道',
+  'Lichtenberg': '利希滕贝格', 'Berlin-Lichtenberg': '利希滕贝格', 'Tierpark': '动物世界', 'Hönow': '赫诺',
+  'Adlershof': '阿德勒斯霍夫', 'Köpenick': '克佩尼克', 'Berlin-Köpenick': '克佩尼克',
+  'Treptower Park': '特雷普托公园', 'Schöneweide': '舍讷韦德', 'Berlin-Schöneweide': '舍讷韦德',
+  'Flughafen BER': '柏林勃兰登堡机场', 'Flughafen BER - Terminal 1-2': '柏林勃兰登堡机场', 'Wannsee': '万湖', 'Berlin-Wannsee': '万湖',
+  'Hackescher Markt': '哈克市场', 'Bellevue': '贝尔维尤', 'Tiergarten': '蒂尔加滕', 'Savignyplatz': '萨维尼广场',
+  'Charlottenburg': '夏洛滕堡', 'Berlin-Charlottenburg': '夏洛滕堡',
+  'Messe Nord/ICC': '北会展中心', 'Messe Nord/ZOB': '北会展中心', 'Messe Süd': '南会展中心', 'Bundesplatz': '联邦广场',
+  'Greifswalder Straße': '格赖夫斯瓦尔德大街', 'Landsberger Allee': '兰茨贝格大道', 'Storkower Straße': '施托科街',
+  'Beusselstraße': '博伊塞尔大街', 'Westhafen': '西港', 'Sonnenallee': '阳光大道',
+  'Platz der Luftbrücke': '空运广场（滕珀尔霍夫）', 'Rathaus Neukölln': '新克尔恩市政厅', 'Rathaus Schöneberg': '舍讷贝格市政厅',
+  'Dahlem-Dorf': '达勒姆村', 'Freie Universität': '柏林自由大学', 'Deutsche Oper': '德意志歌剧院', 'Bismarckstraße': '俾斯麦大街',
+  'Anhalter Bahnhof': '安哈尔特车站', 'Nordbahnhof': '柏林北站', 'Marzahn': '马尔灿', 'Hellersdorf': '黑勒斯多夫',
+  'Zehlendorf': '采伦多夫', 'Görlitzer Bahnhof': '格尔利茨车站', 'Bernauer Straße': '贝尔瑙大街',
+  'Karl-Marx-Straße': '卡尔·马克思大街', 'Strausberger Platz': '施特劳斯贝格广场', 'Spittelmarkt': '施皮特尔市场',
+  'Märkisches Museum': '马基什博物馆', 'Naturkundemuseum': '自然历史博物馆', 'Seestraße': '湖街', 'Turmstraße': '塔街',
+  'Schöneberg': '舍讷贝格', 'Yorckstraße': '约克街', 'Kleistpark': '克莱斯特公园', 'Bülowstraße': '比洛街',
+  'Heidelberger Platz': '海德堡广场', 'Breitenbachplatz': '布赖滕巴赫广场', 'Schloßstraße': '城堡大街',
+  'Siemensdamm': '西门子坝', 'Wuhletal': '武勒塔尔', 'Friedrichsfelde': '腓特烈斯费尔德',
+  'Prenzlauer Allee': '普伦茨劳尔大道', 'Bornholmer Straße': '博恩霍尔姆街', 'Französische Straße': '法国大街',
+  // 水系与公园
+  'Spree': '施普雷河', 'Havel': '哈韦尔河', 'Dahme': '达默河', 'Landwehrkanal': '兰德维尔运河',
+  'Teltowkanal': '特尔托运河', 'Tegeler See': '泰格尔湖', 'Großer Wannsee': '大万湖', 'Müggelsee': '米格尔湖',
+  'Großer Tiergarten': '大蒂尔加滕公园', 'Grunewald': '格鲁内瓦尔德森林', 'Tempelhofer Feld': '滕珀尔霍夫机场公园',
+  'Treptower Park': '特雷普托公园', 'Volkspark Friedrichshain': '腓特烈斯海因公园', 'Jungfernheide': '荣弗恩海德公园',
+};
+
+function translateBl(tags) {
+  const raw = (tags.name || '').trim();
+  const clean = raw.replace(/^(?:S\+U|U|S)\s+/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+  if (BL_DICT[raw]) return BL_DICT[raw];
+  if (BL_DICT[clean]) return BL_DICT[clean];
+  const zh = (tags['name:zh-Hans'] || tags['name:zh'] || '').trim();
+  if (zh) return toSimp(zh);
+  return clean || raw;
+}
+
+// 罗马常用意大利语 -> 简体中文词典
+const RM_DICT = {
+  // 行政区与城市
+  'Roma': '罗马', 'Città del Vaticano': '梵蒂冈', 'Vatican City': '梵蒂冈',
+  'Fiumicino': '菲乌米奇诺', 'Ciampino': '钱皮诺', 'Ostia': '奥斯蒂亚',
+  'Municipio Roma I': '罗马第一区（历史中心）', 'Municipio Roma II': '罗马第二区（帕廖利·大学城）',
+  'Municipio Roma III': '罗马第三区（蒙特萨克罗）', 'Municipio Roma IV': '罗马第四区（蒂布尔蒂纳）',
+  'Municipio Roma V': '罗马第五区（普雷内斯蒂诺）', 'Municipio Roma VI': '罗马第六区（东郊）',
+  'Municipio Roma VII': '罗马第七区（阿皮奥·图斯科拉诺）', 'Municipio Roma VIII': '罗马第八区（加尔巴泰拉·阿皮亚）',
+  'Municipio Roma IX': '罗马第九区（EUR 新城）', 'Municipio Roma X': '罗马第十区（奥斯蒂亚海滨）',
+  'Municipio Roma XI': '罗马第十一区（马尔科尼）', 'Municipio Roma XII': '罗马第十二区（蒙特韦尔德）',
+  'Municipio Roma XIII': '罗马第十三区（奥雷利奥）', 'Municipio Roma XIV': '罗马第十四区（蒙特马里奥）',
+  'Municipio Roma XV': '罗马第十五区（北台伯）',
+  // 罗马地铁 A/B/B1/C 线与铁路枢纽
+  'Termini': '特米尼', 'Roma Termini': '罗马特米尼站', 'Tiburtina': '蒂布尔蒂纳', 'Roma Tiburtina': '罗马蒂布尔蒂纳站',
+  'Roma Ostiense': '罗马奥斯蒂恩塞站', 'Roma Trastevere': '特拉斯提弗列站', 'Roma San Pietro': '圣彼得站',
+  'Colosseo': '斗兽场', 'Colosseo/Fori Imperiali': '斗兽场', 'Cavour': '加富尔', 'Circo Massimo': '大竞技场',
+  'Piramide': '金字塔', 'Garbatella': '加尔巴泰拉', 'Basilica San Paolo': '圣保罗大殿', 'Marconi': '马尔科尼',
+  'EUR Magliana': 'EUR 马利亚纳', 'EUR Palasport': 'EUR 体育馆', 'EUR Fermi': 'EUR 费米', 'Laurentina': '劳伦蒂纳',
+  'Castro Pretorio': '禁卫军营', 'Policlinico': '综合医院', 'Bologna': '博洛尼亚广场',
+  'Quintiliani': '昆蒂利亚尼', 'Monti Tiburtini': '蒂布尔蒂纳山', 'Pietralata': '皮耶特拉拉塔',
+  'Santa Maria del Soccorso': '圣母救济', 'Ponte Mammolo': '曼莫洛桥', 'Rebibbia': '雷比比亚',
+  'Sant\'Agnese/Annibaliano': '圣阿涅塞', 'Libia': '利比亚', 'Conca d\'Oro': '金谷', 'Jonio': '约尼奥',
+  'Repubblica': '共和国广场', 'Barberini': '巴贝里尼', 'Spagna': '西班牙广场', 'Flaminio': '弗拉米尼奥（人民广场）',
+  'Lepanto': '勒班陀', 'Ottaviano': '奥塔维亚诺（梵蒂冈）', 'Cipro': '塞浦路斯', 'Valle Aurelia': '奥雷利亚谷',
+  'Baldo degli Ubaldi': '巴尔多', 'Cornelia': '科尔内利亚', 'Battistini': '巴蒂斯蒂尼',
+  'Vittorio Emanuele': '维托里奥·埃马努埃莱', 'Manzoni': '曼佐尼', 'San Giovanni': '圣乔瓦尼', 'Re di Roma': '罗马之王',
+  'Ponte Lungo': '长桥', 'Furio Camillo': '富里奥·卡米洛', 'Colli Albani': '阿尔巴尼山', 'Arco di Travertino': '石灰华拱门',
+  'Porta Furba/Quadraro': '富尔巴门', 'Numidio Quadrato': '努米迪奥', 'Lucio Sestio': '卢西奥·塞斯蒂奥',
+  'Giulio Agricola': '朱利奥·阿格里科拉', 'Subaugusta': '苏巴奥古斯塔', 'Cinecittà': '电影城', 'Anagnina': '阿纳尼纳',
+  'Lodi': '洛迪', 'Pigneto': '皮涅托', 'Malatesta': '马拉泰斯塔', 'Teano': '泰阿诺', 'Gardenie': '栀子花',
+  'Mirti': '桃金娘', 'Parco di Centocelle': '琴托切莱公园', 'Alessandrino': '亚历山德里诺', 'Torre Spaccata': '裂塔',
+  'Fiumicino Aeroporto': '菲乌米奇诺机场', 'Lido Centro': '奥斯蒂亚海滨中心', 'Ostia Antica': '古奥斯蒂亚',
+  'Porta San Paolo': '圣保罗门', 'Venezia': '威尼斯广场', 'Porta Metronia': '梅特罗尼亚门',
+  'Tiburtina FS': '蒂布尔蒂纳', 'Trastevere FS': '特拉斯提弗列', 'San Pietro (Castel S. Angelo)': '圣彼得（圣天使堡）',
+  'Colosseo – Fori Imperiali': '斗兽场',
+  // 水系、环路与公园
+  'Tevere': '台伯河', 'Fiume Tevere': '台伯河', 'Aniene': '阿涅内河', 'Fiume Aniene': '阿涅内河',
+  'Grande Raccordo Anulare': '罗马大环城高速（GRA）', 'Villa Borghese': '博尔盖塞公园',
+  'Villa Ada': '阿达别墅公园', 'Villa Doria Pamphilj': '潘菲利别墅公园', 'Parco Regionale dell\'Appia Antica': '古阿皮亚大道公园',
+};
+
+function translateRm(tags) {
+  const raw = (tags.name || '').trim();
+  const clean = raw.replace(/\s*-\s*Teatro dell'Opera$/i, '').replace(/\s*-\s*Musei Vaticani$/i, '').replace(/\s*-\s*Fontana di Trevi$/i, '').trim();
+  if (RM_DICT[raw]) return RM_DICT[raw];
+  if (RM_DICT[clean]) return RM_DICT[clean];
+  const zh = (tags['name:zh-Hans'] || tags['name:zh'] || '').trim();
+  if (zh) return toSimp(zh);
+  return clean || raw;
+}
+
+// 伊斯坦布尔常用土耳其语 -> 简体中文词典
+const IS_DICT = {
+  // 行政区（İlçeler）
+  'Fatih': '法提赫（历史半岛）', 'Beyoğlu': '贝伊奥卢（塔克西姆）', 'Beşiktaş': '贝西克塔什',
+  'Şişli': '希什利', 'Sarıyer': '萨勒耶尔', 'Kağıthane': '卡厄特哈内', 'Kâğıthane': '卡厄特哈内', 'Eyüpsultan': '埃于普苏丹',
+  'Zeytinburnu': '宰廷布尔努', 'Bakırköy': '巴克尔柯伊', 'Bayrampaşa': '拜拉姆帕夏',
+  'Güngören': '京格伦', 'Bahçelievler': '巴赫切利埃夫莱尔', 'Bağcılar': '巴厄吉拉尔',
+  'Esenler': '埃森莱尔', 'Gaziosmanpaşa': '加济奥斯曼帕夏', 'Sultangazi': '苏丹加济',
+  'Başakşehir': '巴沙克谢希尔', 'Küçükçekmece': '小切克梅杰', 'Avcılar': '阿夫吉拉尔',
+  'Üsküdar': '于斯屈达尔', 'Kadıköy': '卡德柯伊', 'Ataşehir': '阿塔谢希尔',
+  'Ümraniye': '于姆拉尼耶', 'Maltepe': '马尔泰佩', 'Kartal': '卡尔塔尔', 'Pendik': '彭迪克',
+  'Beykoz': '贝伊科兹', 'Çekmeköy': '切克梅柯伊', 'Sancaktepe': '桑贾克泰佩', 'Adalar': '王子群岛',
+  // 地铁 M1–M8、马尔马拉、电车 T1 核心站
+  'Yenikapı': '耶尼卡普', 'Vezneciler': '维兹内吉莱尔（伊斯坦布尔大学）', 'Vezneciler-İstanbul Üniversitesi': '维兹内吉莱尔（伊斯坦布尔大学）', 'Haliç': '金角湾',
+  'Şişhane': '希什哈内（加拉塔）', 'Taksim': '塔克西姆', 'Osmanbey': '奥斯曼贝伊',
+  'Şişli-Mecidiyeköy': '希什利-梅吉迪耶柯伊', 'Mecidiyeköy': '梅吉迪耶柯伊', 'Gayrettepe': '盖雷泰佩',
+  'Levent': '莱文特', '4. Levent': '第四莱文特', 'Sanayi Mahallesi': '工业区', 'Sanayi': '工业区', 'İTÜ-Ayazağa': '伊斯坦布尔理工',
+  'Atatürk Oto Sanayi': '阿塔图尔克工业园', 'Darüşşafaka': '达吕沙法卡', 'Hacıosman': '哈吉奥斯曼', 'Seyrantepe': '塞兰泰佩',
+  'Aksaray': '阿克萨赖', 'Emniyet-Fatih': '法提赫', 'Emniyet - Fatih': '法提赫', 'Topkapı-Ulubatlı': '托普卡珀', 'Topkapı Ulubatlı': '托普卡珀', 'Otogar': '长途客运站',
+  'Merter': '梅尔泰尔', 'Ataköy-Şirinevler': '阿塔柯伊', 'Yenibosna': '耶尼博斯纳',
+  'Atatürk Havalimanı': '阿塔图尔克机场', 'DTM-İstanbul Fuar Merkezi': '世贸会展中心',
+  'Kirazlı': '基拉兹勒', 'Mahmutbey': '马赫穆特贝伊', 'İkitelli Sanayi': '伊基泰利工业区', 'Olimpiyat': '奥林匹克球场',
+  'Sirkeci': '锡尔凯吉', 'Sultanahmet': '苏丹阿合麦特', 'Eminönü': '埃米诺努', 'Karaköy': '卡拉柯伊', 'Kabataş': '卡巴塔什',
+  'Yıldız': '耶尔德兹', 'Fulya': '富利亚', 'Alibeyköy': '阿里贝伊柯伊', 'Kağıthane': '卡厄特哈内',
+  'Üsküdar': '于斯屈达尔', 'Ayrılık Çeşmesi': '艾勒勒克泉', 'Kadıköy': '卡德柯伊', 'Söğütlüçeşme': '瑟于特吕泉',
+  'Acıbadem': '阿吉巴德姆', 'Ünalan': '于纳兰', 'Göztepe': '格兹泰佩', 'Yenisahra': '耶尼萨赫拉',
+  'Kozyatağı': '科兹亚塔厄', 'Bostancı': '博斯坦吉', 'Küçükyalı': '小亚勒', 'Maltepe': '马尔泰佩',
+  'Kartal': '卡尔塔尔', 'Altunizade': '阿尔图尼扎德', 'Bulgurlu': '布尔古卢', 'Ümraniye': '于姆拉尼耶',
+  'Çarşı': '集市', 'Dudullu': '杜杜卢', 'Çekmeköy': '切克梅柯伊', 'Halkalı': '哈尔卡勒',
+  'Kazlıçeşme': '卡兹勒泉', 'Bakırköy': '巴克尔柯伊', 'Ataköy': '阿塔柯伊',
+  'Haydarpaşa': '海达尔帕夏火车总站', 'Boğaziçi Üniversitesi/Hisarüstü': '海峡大学', 'Finans Merkezi': '伊斯坦布尔金融中心',
+  'Bakırköy Sahil': '巴克尔柯伊海滨', 'Bakırköy-İncirli': '巴克尔柯伊-因吉尔利', 'Bayrampaşa-Maltepe': '拜拉姆帕夏',
+  'Kayaşehir Merkez': '卡亚谢希尔中心', 'Kemerburgaz': '凯梅尔布尔加兹', 'Etiler': '埃蒂莱尔', 'Vadi İstanbul': '瓦迪伊斯坦布尔',
+  'Bağcılar Meydan': '巴厄吉拉尔广场',
+  // 水系、大桥与公园
+  'İstanbul Boğazı': '博斯普鲁斯海峡', 'Haliç': '金角湾', 'Küçükçekmece Gölü': '小切克梅杰湖',
+  '15 Temmuz Şehitler Köprüsü': '博斯普鲁斯大桥', 'Fatih Sultan Mehmet Köprüsü': '法提赫苏丹穆罕默德大桥',
+  'Galata Köprüsü': '加拉塔大桥', 'Gülhane Parkı': '居尔哈内公园', 'Yıldız Parkı': '耶尔德兹公园', 'Belgrad Ormanı': '贝尔格莱德森林',
+};
+
+function translateIs(tags) {
+  const raw = (tags.name || '').trim();
+  const clean = raw.replace(/\s+(?:Metro|Marmaray|Tramvay)?\s*(?:İstasyonu|Durağı|Garı)$/i, '').trim();
+  if (IS_DICT[raw]) return IS_DICT[raw];
+  if (IS_DICT[clean]) return IS_DICT[clean];
+  const zh = (tags['name:zh-Hans'] || tags['name:zh'] || '').trim();
+  if (zh) return toSimp(zh);
+  return clean || raw;
+}
+
 // 严格按方向缝合海岸线（OSM 约定：沿 natural=coastline 前进方向左手边为陆地，右手边为海洋，不可反转）
 function stitchDirected(segments) {
   const rings = [];
@@ -1123,9 +1407,12 @@ function buildSeaWaterEntry(coastEls, toXY, W, H, seaNameIdx, landCheckLatLon) {
     return inside;
   };
   if (landCheckLatLon) {
-    const [lx, ly] = toXY(landCheckLatLon[0], landCheckLatLon[1]);
-    const ok = landPolys.some((p) => pointInRing(lx, ly, p));
-    if (!ok) throw new Error(`Sea mask check failed: land reference (${lx.toFixed(1)}, ${ly.toFixed(1)}) not inside any land polygon! arcs=${validArcs.length}, polys=${landPolys.length}`);
+    const pts = Array.isArray(landCheckLatLon[0]) ? landCheckLatLon : [landCheckLatLon];
+    for (const [lat, lon] of pts) {
+      const [lx, ly] = toXY(lat, lon);
+      const ok = landPolys.some((p) => pointInRing(lx, ly, p));
+      if (!ok) throw new Error(`Sea mask check failed: land reference (${lx.toFixed(1)}, ${ly.toFixed(1)}) not inside any land polygon! arcs=${validArcs.length}, polys=${landPolys.length}`);
+    }
   }
 
   const outer = [x0, y0, x1, y0, x1, y1, x0, y1];
@@ -1400,6 +1687,90 @@ const CITIES = {
       return toSimp((tags['name:zh-Hans'] || tags['name:zh'] || tags.name || '').trim());
     },
   },
+  sf: {
+    id: 'sf',
+    title: '旧金山',
+    W: 148,
+    H: 164,
+    ZONE: 4,
+    proj: { lon0: -122.54, lat0: 37.94, kx: 351.20, ky: 444.1 },
+    coastal: true,
+    seaName: '旧金山湾与太平洋',
+    landCheck: [[37.7897, -122.4014], [37.8044, -122.2711]], // 旧金山市场街 + 奥克兰市中心双岸校验
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 2,
+    pickName(tags) {
+      return translateSf(tags);
+    },
+  },
+  cr: {
+    id: 'cr',
+    title: '开罗',
+    W: 156,
+    H: 148,
+    ZONE: 4,
+    proj: { lon0: 31.08, lat0: 30.17, kx: 384.45, ky: 444.1 },
+    skipAdmin6: true,
+    roadSplits: 2,
+    streetSplits: 3,
+    greenSplits: 1,
+    pickName(tags) {
+      return translateCr(tags);
+    },
+  },
+  bl: {
+    id: 'bl',
+    title: '柏林',
+    W: 144,
+    H: 128,
+    ZONE: 4,
+    proj: { lon0: 13.14, lat0: 52.62, kx: 270.41, ky: 444.1 },
+    skipAdmin6: true,
+    admin9: true,
+    roadSplits: 2,
+    streetSplits: 3,
+    greenSplits: 2,
+    pickName(tags) {
+      return translateBl(tags);
+    },
+  },
+  rm: {
+    id: 'rm',
+    title: '罗马',
+    W: 148,
+    H: 128,
+    ZONE: 4,
+    proj: { lon0: 12.20, lat0: 41.99, kx: 330.65, ky: 444.1 },
+    coastal: true,
+    seaName: '第勒尼安海',
+    landCheck: [41.9009, 12.5020], // 罗马特米尼站（陆地参考校验点）
+    skipAdmin6: true,
+    admin9: true,
+    roadSplits: 2,
+    streetSplits: 3,
+    greenSplits: 1,
+    pickName(tags) {
+      return translateRm(tags);
+    },
+  },
+  is: {
+    id: 'is',
+    title: '伊斯坦布尔',
+    W: 176,
+    H: 140,
+    ZONE: 4,
+    proj: { lon0: 28.74, lat0: 41.17, kx: 335.02, ky: 444.1 },
+    coastal: true,
+    seaName: '博斯普鲁斯海峡与马尔马拉海',
+    landCheck: [[41.0086, 28.9802], [40.9905, 29.0290]], // 欧洲侧圣索菲亚 + 亚洲侧卡德柯伊双大陆校验
+    roadSplits: 2,
+    streetSplits: 3,
+    greenSplits: 1,
+    pickName(tags) {
+      return translateIs(tags);
+    },
+  },
 };
 
 function getBBox(cfg, padDeg = 0.015) {
@@ -1586,7 +1957,7 @@ out geom qt;`);
 );
 out geom qt;`);
 
-    const admin6Els = await fetchLayer(cityId, 'admin6', bbox, 1, (b) => `[out:json][timeout:90];
+    const admin6Els = cfg.skipAdmin6 ? [] : await fetchLayer(cityId, 'admin6', bbox, 1, (b) => `[out:json][timeout:90];
 (
   relation["boundary"="administrative"]["admin_level"~"^(5|6|7)$"](${b});
 );
@@ -1598,7 +1969,13 @@ out geom qt;`);
 );
 out geom qt;`);
 
-    const adminEls = dedupeElements([...admin6Els, ...admin8Els]);
+    const admin9Els = cfg.admin9 ? await fetchLayer(cityId, 'admin9', bbox, 1, (b) => `[out:json][timeout:90];
+(
+  relation["boundary"="administrative"]["admin_level"="9"](${b});
+);
+out geom qt;`) : [];
+
+    const adminEls = dedupeElements([...admin6Els, ...admin8Els, ...admin9Els]);
 
     const placeEls = await fetchLayer(cityId, 'places', bbox, 1, (b) => `[out:json][timeout:60];
 (
@@ -1661,8 +2038,9 @@ out geom qt;`);
     }
 
     // 3. 支路与街巷（streets）
-    const streetEps = cityId === 'mo' ? 0.05 : (cityId === 'os' || cityId === 'bs' ? 0.045 : 0.035);
-    const minStreetLen = cityId === 'mo' ? 0.18 : (cityId === 'os' || cityId === 'bs' ? 0.12 : 0.08);
+    const denseMetro = ['os', 'bs', 'sf', 'cr', 'bl', 'rm', 'is'].includes(cityId);
+    const streetEps = cityId === 'mo' ? 0.05 : (denseMetro ? 0.045 : 0.035);
+    const minStreetLen = cityId === 'mo' ? 0.18 : (['sf', 'cr', 'bl', 'rm', 'is'].includes(cityId) ? 0.14 : (denseMetro ? 0.12 : 0.08));
     const streetEncs = [];
     for (const el of streetEls) {
       if (el.type !== 'way' || !el.geometry || el.geometry.length < 2) continue;
@@ -1684,7 +2062,7 @@ out geom qt;`);
       if (t.usage === 'industrial' || t.usage === 'military' || t.railway !== 'rail') continue;
       const bridge = t.bridge && t.bridge !== 'no' ? 1 : 0;
       const tunnel = t.tunnel && t.tunnel !== 'no' ? 2 : 0;
-      const hsr = (t.highspeed === 'yes' || /高速|客专|城际|Сапсан|新幹線|新干线|KTX|경부고속/.test(t.name || '')) ? 16 : 0;
+      const hsr = (t.highspeed === 'yes' || /高速|客专|城际|Сапсан|新幹線|新干线|KTX|경부고속|ICE|Direttissima|Alta Velocità|YHT|Yüksek Hızlı/.test(t.name || '')) ? 16 : 0;
       const flags = bridge | tunnel | hsr;
       const flat = simplifyFlat(geomToFlat(el.geometry), 0.018);
       if (flat.length >= 4) {
@@ -1697,8 +2075,9 @@ out geom qt;`);
     const parks = [], reserves = [], woods = [];
     for (const el of greenEls) {
       const t = el.tags || {};
-      // 跳过纯文化遗产/航道类 boundary=protected_area（如圣彼得堡历史中心 UNESCO 保护区 protect_class=22/98 或 heritage=*），避免把整片历史城区染成林地保护区
+      // 跳过纯文化遗产/航道/海洋保护区类 boundary=protected_area（如圣彼得堡/罗马历史中心 UNESCO 保护区或海洋保护区），避免染绿城区或海域
       if (t.boundary === 'protected_area' && !t.leisure && !t.natural && !t.landuse && (t.heritage || (t.protect_class && !/^[1-7](?:[ab])?$/i.test(t.protect_class)))) continue;
+      if (/Marine\s+(?:Sanctuary|Reserve|Protected)|Marmara\s+Denizi|Özel\s+Çevre\s+Koruma/i.test(t.name || '') || t.marine === 'yes' || t.maritime === 'yes') continue;
       const nm = intern(cfg.pickName(t));
       const isRes = t.boundary === 'national_park' || t.boundary === 'protected_area' || t.leisure === 'nature_reserve';
       const isWood = !isRes && (t.natural === 'wood' || t.landuse === 'forest');
@@ -1716,8 +2095,9 @@ out geom qt;`);
       const t = el.tags || {};
       let lv = parseInt(t.admin_level, 10);
       if (!Number.isFinite(lv)) continue;
-      // 莫斯科 / 圣彼得堡：level 5 是行政大区（Okrug / Raion），映射到 level 6 以便 city.js 识别 district；level 8 保留为街道/区
+      // 莫斯科 / 圣彼得堡：level 5 映射到 level 6；柏林 / 罗马：level 9（Bezirke / Municipi）映射到 level 6
       if ((cityId === 'mo' || cityId === 'pb') && lv === 5) lv = 6;
+      if (cfg.admin9 && lv === 9) lv = 6;
       if (lv !== 6 && lv !== 7 && lv !== 8) continue;
       let nmStr = cfg.pickName(t);
       if (!nmStr) continue;
@@ -1747,7 +2127,7 @@ out geom qt;`);
       if (t.station === 'subway' || t.subway === 'yes') kind = 0;
       else if (t.railway === 'station' || t.railway === 'halt') {
         const netOp = (t.network || '') + ' ' + (t.operator || '');
-        if (t.station === 'light_rail' || t.station === 'monorail' || t.station === 'maglev' || t.light_rail === 'yes' || t.monorail === 'yes' || /高雄捷运|高雄捷運|温州轨道|溫州軌道|长沙磁浮|長沙磁浮/.test(netOp)) kind = 0;
+        if (t.station === 'light_rail' || t.station === 'monorail' || t.station === 'maglev' || t.light_rail === 'yes' || t.monorail === 'yes' || /高雄捷运|高雄捷運|温州轨道|溫州軌道|长沙磁浮|長沙磁浮|BART|Bay Area Rapid Transit|Muni|Cairo Metro|Metropolitana|Metro İstanbul|BVG/.test(netOp)) kind = 0;
         else kind = 1;
       } else if (['suburb', 'town', 'borough', 'district'].includes(t.place)) kind = 2;
       else if (['quarter', 'neighbourhood', 'village'].includes(t.place)) kind = 3;
@@ -1759,7 +2139,7 @@ out geom qt;`);
         if (/[A-Z]\d?口$/.test(nm) || /(?:中学校|小学校|高等学校|厂房)$/.test(nm) || /^\d+#/.test(nm) || /^[A-Z]区$/.test(nm)) continue;
         nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|未开放|暂未开通|暂缓开通|施工中|预留)\s*[）)]\s*/g, '').trim();
         nm = nm.replace(/(地铁站|轨道交通站|捷运站)$/, '').trim() || nm;
-        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站)$/.test(nm)) {
+        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站|动物园站|十字站|拉美西斯站|开罗站|轨道站|国王街站)$/.test(nm)) {
           nm = nm.slice(0, -1);
         }
       }
@@ -1805,7 +2185,7 @@ out geom qt;`);
 
 const targets = process.argv.slice(2);
 if (!targets.length) {
-  console.error('用法：node scripts/osm-to-geo.mjs <lz|mo|dl|ur|xa|jn|nb|sn|cc|hb|bs|os|pb> [...]');
+  console.error('用法：node scripts/osm-to-geo.mjs <cityId> [...]');
   process.exit(1);
 }
 for (const id of targets) {

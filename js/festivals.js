@@ -52,6 +52,9 @@
     khlove: { name: '高雄爱河灯会', date: function (y) { return RULE.lantern(y) - 2 * DAY; }, win: [-2, 3], fw: [0], deco: ['fanous', 'lights'], tip: '爱河两岸点亮水岸花灯，今晚爱河湾上空放烟花' },
     csfireworks: { name: '橘子洲焰火晚会', date: RULE.fixed(5, 1), win: [0, 1], fw: [0], deco: ['lights'], tip: '五一假期橘子洲头上演主题烟花秀，今晚湘江上空放烟花' },
     wzlanjiefu: { name: '温州拦街福', date: function (y) { return RULE.lunarNY(y) + 29 * DAY; }, win: [-1, 1], fw: [0], deco: ['lantern'], tip: '农历二月初一温州千年民俗“拦街福”，五马老街挂满红灯笼，今晚瓯江畔放烟花' },
+    sffleet: { name: '旧金山舰队周', date: RULE.fixed(10, 10), win: [-1, 1], fw: [0], deco: ['lights'], tip: '十月旧金山舰队周与湾岸飞行表演，今晚旧金山湾上空放烟花' },
+    berlinlights: { name: '柏林灯光节', date: RULE.fixed(10, 10), win: [-2, 4], fw: [0], deco: ['lights'], tip: '十月柏林灯光节期间勃兰登堡门与电视塔等地标夜间亮起艺术灯影，今晚施普雷河畔放烟花' },
+    shamnessim: { name: '闻风节', date: RULE.fixed(4, 20), win: [0, 0], fw: [0], deco: ['fanous'], tip: '埃及春季传统闻风节到来，市民齐聚尼罗河畔与公园踏青，今晚河面放烟花' },
   };
   const F = CM.Festivals = { CAT: CAT };
   // 当天在过的节日：[{ id, c, off（距节日当天的天数）, fw（今天放烟花） }]

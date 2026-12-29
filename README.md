@@ -1,6 +1,6 @@
-**[点击一键在线游玩 · 城市与地铁（社区扩展版：16 座社区城市）](https://zenzenzense520-bit.github.io/city-and-metro-community/)**
+**[点击一键在线游玩 · 城市与地铁（社区改版：21 座社区城市）](https://zenzenzense520-bit.github.io/city-and-metro-community/)**
 
-# 城市与地铁 — 非商业社区修改版（新增兰州、莫斯科、大连、乌鲁木齐、西安、济南、宁波、沈阳、长春、哈尔滨、釜山、大阪、圣彼得堡、高雄、长沙、温州）
+# 城市与地铁 — 非商业社区改版
 
 > **社区修改版声明（必读）**
 > 本项目是基于原版 v3.6.0 网页版制作的**非商业社区修改版**，并非原作者官方发布，遵守原版非商业使用许可并独立部署：
@@ -8,13 +8,13 @@
 > - 原版游戏网站：[城市与地铁](https://city-and-metro.pages.dev)
 > - 原始仓库：[VinsonFung/city-and-metro](https://github.com/VinsonFung/city-and-metro)
 > - 许可协议：完整保留原版 [非商业使用许可证 1.0（LICENSE.txt）](LICENSE.txt) 与 [第三方资料与许可（THIRD_PARTY_NOTICES.txt）](THIRD_PARTY_NOTICES.txt)，**严禁任何商业变现、收费、广告、赞助或商业托管**。
-> - 地理数据声明：原版与本社区版新增城市（`js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`、`js/geo_kh.js`、`js/geo_cs.js`、`js/geo_wz.js`）均基于 OpenStreetMap 数据预处理，继续按 [ODbL 1.0](licenses/ODbL-1.0.txt) 提供（`© OpenStreetMap 贡献者`）。
+> - 地理数据声明：原版与本社区版新增城市（`js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`、`js/geo_kh.js`、`js/geo_cs.js`、`js/geo_wz.js`、`js/geo_sf.js`、`js/geo_cr.js`、`js/geo_bl.js`、`js/geo_rm.js`、`js/geo_is.js`）均基于 OpenStreetMap 数据预处理，继续按 [ODbL 1.0](licenses/ODbL-1.0.txt) 提供（`© OpenStreetMap 贡献者`）。
 
 ---
 
 ## 本社区修改版新增内容
 
-完全对齐原版「地理底图 + 时空演化 + 本地经营 + 交通模拟」四层架构，在保留原版全部 23 张地图（22 座真实城市 + 青湾教程）的前提下，新增 **16 座** 极具空间与交通辨识度的真实城市（总计 **39 张地图**）：
+完全对齐原版「地理底图 + 时空演化 + 本地经营 + 交通模拟」四层架构，在保留原版全部 23 张地图（22 座真实城市 + 青湾教程）的前提下，新增 **21 座** 极具空间与交通辨识度的真实城市（总计 **44 张地图**）：
 
 ### 1. 兰州 · 2000（`lz`）
 - **地理格局**：45 km × 28 km（180×112 格，250 m/格），完整呈现“两山夹一河”（南侧皋兰山、北侧白塔山与九州台、黄河穿城而过）的东西狭长带状河谷。
@@ -96,6 +96,31 @@
 - **特色机制**：无地铁开局、**地铁 + 2015 解锁全国制式创新 140–160 km/h 市域铁路 S 线（`rapid` 制式）**、大罗山绕山/穿山与跨瓯江口/飞云江工程、2008 龙湾滨海与 2012 瓯江口东海围垦成陆、2009 温州南站与 2024 杭温高铁温州北站双高铁门户、2011 民间借贷风波紧缩与金融改革、2023 亚运会温州分赛区、安澜与江心屿渡轮、图内龙湾国际机场（03/21 跑道 + T1/海鸥展翼 T2 3D 航站楼）与专属节庆「温州拦街福」。
 - **本地内容**：4 款本土车型（温州城区 B 型车、新一代 GoA4 列车、S1 线 140 km/h 交流市域 D 型动车组与 S2 线 160 km/h 提速动车组）、11 项历史任务、3 项动态任务与 2 项专题场景（市域快轨飞跃瓯江 / 绕行大罗山连空港）。
 
+### 17. 旧金山 · 1970（`sf`）
+- **地理格局**：37 km × 41 km（148×164 格，250 m/格），真实还原太平洋与旧金山湾海岸线、金门海峡、恶魔岛、金银岛，涵盖旧金山半岛金融区/市场街/唐人街/南市场街/教会湾/日落区、东湾奥克兰/伯克利/里士满与南半岛 SFO/密尔布雷。
+- **特色机制**：无地铁开局（美元记账）、**128 km/h 宽轨 BART 捷运 + Muni 轻轨电车（`tram` 制式）双制式协作**、跨旧金山湾海底隧道工程、1989 洛马普列塔 6.9 级大地震考验、南市场街科技潮与教会湾 UCSF/大通中心转型、图内旧金山国际机场（SFO）与奥克兰国际机场（OAK）双空港 3D 航站楼 + 南缘硅谷走廊接驳、专属节庆「旧金山舰队周」。
+- **本地内容**：5 款湾区车型（BART 初代宽轨列车、BART 未来车队、市场街 PCC 复古电车、Muni 铰接轻轨、西门子 S200）、11 项历史任务、3 项动态任务与 2 项专题场景（掘通跨湾海底隧道 / 加密市场街与老城轨网）。
+
+### 18. 开罗 · 1980（`cr`）
+- **地理格局**：39 km × 37 km（156×148 格，250 m/格），完整呈现尼罗河主河道及格齐拉岛/罗达岛，覆盖解放广场、伊斯兰开罗世界遗产老城、拉美西斯站、扎马雷克、吉萨与大金字塔高原、大埃及博物馆、因巴巴、舒卜拉海迈、赫利奥波利斯、纳斯尔城、开罗国际机场、马阿迪、赫勒万与新开罗第五定居点。
+- **特色机制**：无地铁开局（1987 非洲首条地铁前夜，埃及镑记账）、**8–9 节大运量地铁 + 2015 解锁 120 km/h 新首都高速轻轨（`lrt` 制式）**、尼罗河跨岛穿河工程、伊斯兰老城文保与法老古都重度考古、1992 开罗地震、大埃及博物馆（GEM）与新开罗前瞻布局、图内开罗国际机场（三条平行跑道 + T1/T2/T3 3D 航站楼）+ 东缘新行政首都接驳、专属节庆「闻风节」。
+- **本地内容**：4 款本地车型（阿尔斯通 1 号线宽体车、近畿/三菱 2/3 号线列车、现代 Rotem 沙漠空调车、斋月十日城与新首都 LRT）、11 项历史任务、3 项动态任务与 2 项专题场景（掘穿尼罗河连起开罗与吉萨 / 解放广场核心换乘）。
+
+### 19. 柏林 · 1970（`bl`）
+- **地理格局**：36 km × 32 km（144×128 格，250 m/格），施普雷河与哈韦尔河湖网穿行其中，涵盖博物馆岛、勃兰登堡门、波茨坦广场、动物园、夏洛滕堡、亚历山大广场、柏林中央车站、斯潘道、达勒姆、克罗伊茨贝格、马尔灿、泰格尔/滕珀尔霍夫/勃兰登堡三座机场。
+- **特色机制**：开局接管 **U1 东西干线 + U6 南北干线共 17 站**、**德国马克 → 2002 欧元（`1.95583:1`）货币改值**、**U-Bahn + 欧洲最大有轨电车网（`tram` 制式）**、1989 柏林墙倒塌与冷战东西缝合、**1990 年 10 月起接管 18 站 S-Bahn 环城环线（Ringbahn）**、2006 德国世界杯与柏林中央车站启用、泰格尔（六边形环楼）/滕珀尔霍夫（大弧楼）先后关闭与 2020 勃兰登堡国际机场（BER）演替、专属节庆「柏林灯光节」。
+- **本地内容**：7 款柏林本土车型（F 型大断面、东柏林 G 型「吉塞拉」、H/HK 贯通车、S-Bahn 481/484 赭黄酒红城铁、施泰德 IK/J 型、Tatra KT4D 与庞巴迪 Flexity 电车）、11 项历史任务、3 项动态任务与 2 项专题场景（30 km+ 狗头大环线 / 米特与波茨坦广场高密覆盖）。
+
+### 20. 罗马 · 1970（`rm`）
+- **地理格局**：37 km × 32 km（148×128 格，250 m/格），真实呈现第勒尼安海海岸线、台伯河与阿涅内河，涵盖梵蒂冈圣彼得、斗兽场、万神殿、特米尼与蒂布尔蒂纳总站、特拉斯提弗列、奥林匹克公园、EUR 商务新城、电影城、古奥斯蒂亚、菲乌米奇诺（FCO）与钱皮诺（CIA）双机场。
+- **特色机制**：开局接管 **1955 意大利首条地铁罗马 B 线 9 站（特米尼—劳伦蒂纳）**、**意大利里拉 → 2002 欧元（`1936.27:1`）货币改值**、**极重度古罗马地下考古 + 历史中心/梵蒂冈世界遗产保护**、**地铁 + ATAC 百年有轨电车（`tram` 制式）**绕避地下考古、1990 意大利之夏世界杯、2000 与 2025 罗马禧年超级朝圣客流、图内 FCO/CIA 双国际机场 3D 航站楼与跑道。
+- **本地内容**：6 款意大利本土车型（1955 MR 初代车、A 线橙色 MA 100、CAF MA300/MB400 贯通车、C 线安萨尔多全自动无人车、ATAC Stanga 绿白老电车与 Fiat Cityway 现代电车）、11 项历史任务、3 项动态任务与 2 项专题场景（特米尼黄金换乘网 / 古城 72% 高密度覆盖）。
+
+### 21. 伊斯坦布尔 · 1980（`is`）
+- **地理格局**：44 km × 35 km（176×140 格，250 m/格），真实还原博斯普鲁斯海峡、金角湾、马尔马拉海与王子群岛海岸线，横跨欧洲侧法提赫历史半岛、加拉塔/塔克西姆、莱文特金融摩天群、巴克尔柯伊与亚洲侧于斯屈达尔、卡德柯伊、马尔泰佩、于姆拉尼耶及国际金融中心。
+- **特色机制**：无地铁开局、**土耳其旧里拉 → 2005 新里拉（`1,000,000:1` 去六个零）货币改值**、**深邃博斯普鲁斯海峡与金角湾跨洲跨海工程**、欧亚轮渡矩阵与马尔马拉海底铁路背景演化、历史半岛重度拜占庭/奥斯曼考古与文保、**1992 解锁世界级大客流 T1 现代有轨电车（`tram` 制式）**、1999 马尔马拉 7.6 级大地震考验、2019 阿塔图尔克机场（ISL）停航迁址至西北缘新伊斯坦布尔机场（IST）+ 东南缘萨比哈机场（SAW）双接驳。
+- **本地内容**：4 款土耳其与跨洲车型（ABB M1 轻地铁、阿尔斯通/Rotem M2/M4 干线车、120 km/h 全自动无人驾驶与机场快车、T1 现代低地板电车）、11 项历史任务、3 项动态任务与 2 项专题场景（海底掘穿博斯普鲁斯海峡连欧亚 / 老城与塔克西姆 70% 高密覆盖）。
+
 ---
 
 ## 本地运行与构建验证
@@ -105,15 +130,15 @@
    ```bash
    node scripts/build.mjs
    node scripts/verify-game.mjs --dist
-   node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz
+   node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz sf cr bl rm is
    node scripts/test-city-balance.mjs
    ```
 3. **复用 OSM 地理预处理脚本**：
    ```bash
-   node scripts/osm-to-geo.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz
+   node scripts/osm-to-geo.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz sf cr bl rm is
    ```
 
 ## 版权与第三方声明
 
 - 原版游戏代码、界面、模拟核心与自有资产：`Copyright © 2026 VinsonFung. All rights reserved.`，详见 [LICENSE.txt](LICENSE.txt)。
-- 社区新增城市脚本与数据声明遵循同一非商业使用原则，地理底图数据（含 `js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`、`js/geo_kh.js`、`js/geo_cs.js`、`js/geo_wz.js`）来自 OpenStreetMap（`© OpenStreetMap 贡献者`），遵循 [ODbL 1.0](licenses/ODbL-1.0.txt)，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+- 社区新增城市脚本与数据声明遵循同一非商业使用原则，地理底图数据（含 `js/geo_lz.js`、`js/geo_mo.js`、`js/geo_dl.js`、`js/geo_ur.js`、`js/geo_xa.js`、`js/geo_jn.js`、`js/geo_nb.js`、`js/geo_sn.js`、`js/geo_cc.js`、`js/geo_hb.js`、`js/geo_bs.js`、`js/geo_os.js`、`js/geo_pb.js`、`js/geo_kh.js`、`js/geo_cs.js`、`js/geo_wz.js`、`js/geo_sf.js`、`js/geo_cr.js`、`js/geo_bl.js`、`js/geo_rm.js`、`js/geo_is.js`）来自 OpenStreetMap（`© OpenStreetMap 贡献者`），遵循 [ODbL 1.0](licenses/ODbL-1.0.txt)，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
