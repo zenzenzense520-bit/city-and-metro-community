@@ -281,6 +281,23 @@
     M({ id: 'is-alstom', maps: ['is'], name: '伊斯坦布尔 M2/M4 干线列车（阿尔斯通/Rotem）', short: 'M2 干线车', from: 1999, to: 2018, cap: 280, price: 415, ops: 0.90, life: 35, max: 8, kmh: 80, look: 'steel', lookX: { band: '#009e49' }, desc: '承担塔克西姆—莱万特金融脊梁及亚洲侧卡德柯伊干线的 4 至 8 节大运量不锈钢地铁列车' }),
     M({ id: 'is-auto', maps: ['is'], name: '伊斯坦布尔全自动高速列车（CAF / 中车株机）', short: '海峡全自动车', from: 2017, to: 9999, cap: 295, price: 455, ops: 0.82, life: 35, max: 6, kmh: 120, look: 'future', lookX: { band: '#d52b1e' }, desc: '覆盖 M5、M7、M8 无人驾驶干线与 M11 机场快线的新一代列车，最高时速达 120 km' }),
     M({ id: 'is-t1-citadis', maps: ['is'], sys: 'tram', name: '伊斯坦布尔 T1 低地板现代电车（庞巴迪/阿尔斯通）', short: 'T1 现代电车', from: 1992, to: 9999, cap: 265, price: 295, ops: 0.87, life: 35, max: 2, kmh: 70, look: 'whiteNew', lookX: { band: '#005baa' }, desc: '1992 年投运的现代有轨电车，跨加拉塔大桥穿行圣索菲亚与大巴扎，单日运量堪比地铁' }),
+    // 天水（社区扩展）：藉河低地板现代有轨电车、「天水号」五模块电车与秦麦河谷干线/快线地铁
+    M({ id: 'ts-tram-classic', maps: ['ts'], sys: 'tram', name: '天水藉河低地板有轨电车（中车通号）', short: '藉河电车', from: 2000, to: 2022, cap: 195, price: 225, ops: 0.90, life: 30, max: 2, kmh: 70, look: 'whiteNew', lookX: { band: '#0088cc' }, desc: '低造价、贴近河谷地面的现代低地板有轨电车，适配无地铁开局的秦州古城至麦积走廊' }),
+    M({ id: 'ts-tram-tianshui', maps: ['ts'], sys: 'tram', name: '天水「天水号」五模块现代有轨电车（中车通号）', short: '天水号电车', from: 2018, to: 9999, cap: 235, price: 265, ops: 0.82, life: 35, max: 2, kmh: 75, look: 'future', lookX: { band: '#00a6d6' }, desc: '2020 年天水有轨电车示范线同款超级电容与受电弓双模低地板电车，大观景窗尽览藉河风情' }),
+    M({ id: 'ts-metro-b', maps: ['ts'], name: '天水河谷干线 B 型地铁车', short: '天水 B 型', from: 2000, to: 9999, cap: 255, price: 375, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d94832' }, desc: '为秦州—麦积单轴大客流预留的 6 节标准 B 型地铁列车，兼顾干线运量与河谷造价' }),
+    M({ id: 'ts-metro-fast', maps: ['ts'], name: '秦麦快线 100 km/h 河谷市域车', short: '秦麦快线车', from: 2016, to: 9999, cap: 265, price: 415, ops: 0.84, life: 35, max: 6, kmh: 100, look: 'future', lookX: { band: '#d94832' }, desc: '适配 20 公里秦州—天水南站—麦积大站快车走廊的新一代快速 B 型地铁列车' }),
+    // 澳门—珠海一体化（社区扩展）：珠澳跨城 B 型与 120 km/h 快线地铁、澳门轻轨三菱重工 Ocean Cruiser 全自动胶轮车
+    M({ id: 'mz-metro-b', maps: ['mz'], name: '珠澳跨城 B 型地铁列车', short: '珠澳 B 型', from: 2000, to: 9999, cap: 260, price: 395, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0072bc' }, desc: '连接拱北、香洲、澳门半岛与横琴的 6 节全空调 B 型地铁列车，适应沿海高湿气候' }),
+    M({ id: 'mz-metro-fast', maps: ['mz'], name: '珠澳琴 120 km/h 跨海快线列车', short: '珠澳快线车', from: 2014, to: 9999, cap: 280, price: 455, ops: 0.83, life: 35, max: 6, kmh: 120, look: 'future', lookX: { band: '#00a676' }, desc: '专为唐家湾—拱北—横琴—港珠澳大桥口岸岛长距离高速通勤打造的 120 km/h 节能变频列车' }),
+    M({ id: 'mz-lrt-mhi', maps: ['mz'], sys: 'lrt', name: '澳门轻轨「滨海巡航」胶轮车（三菱重工）', short: '滨海巡航 APM', from: 2010, to: 9999, cap: 155, price: 270, ops: 0.88, life: 30, max: 4, kmh: 80, look: 'whiteNew', lookX: { band: '#00a676' }, desc: '澳门轻轨氹仔线原型三菱重工 Ocean Cruiser 全自动无人驾驶胶轮列车，转弯灵活、静音亲海' }),
+    M({ id: 'mz-lrt-next', maps: ['mz'], sys: 'lrt', name: '澳门轻轨横琴线新一代胶轮车', short: '横琴线 APM', from: 2021, to: 9999, cap: 170, price: 295, ops: 0.82, life: 35, max: 4, kmh: 80, look: 'future', lookX: { band: '#f5b800' }, desc: '配合妈阁跨海、横琴海底隧道与石排湾支线升级的新一代全自动胶轮轻轨列车' }),
+    // 洛杉矶（社区扩展）：红/紫线 Breda A650 与 HR4000 重型地铁、蓝/绿/金/博览/K 线 P865/P2000/P2550/P3010 现代轻轨车
+    M({ id: 'la-a650', maps: ['la'], name: '洛杉矶地铁 Breda A650 重型车（红/紫线）', short: 'Breda A650', from: 1980, to: 2024, cap: 265, price: 440, ops: 0.96, life: 35, max: 6, kmh: 110, look: 'steel', lookX: { band: '#e4002b' }, desc: 'LA Metro 红线与紫线重型地下地铁的经典不锈钢 6 节第三轨列车，高速穿行好莱坞山与威尔希尔走廊' }),
+    M({ id: 'la-hr4000', maps: ['la'], name: '洛杉矶地铁 HR4000 新一代重型车（中车）', short: 'HR4000', from: 2022, to: 9999, cap: 290, price: 485, ops: 0.83, life: 35, max: 6, kmh: 115, look: 'future', lookX: { band: '#a05da5' }, desc: '面向紫线西延 UCLA 与 2028 无车奥运打造的全新不锈钢重型地铁列车，静音节能且运量更高' }),
+    M({ id: 'la-p865', maps: ['la'], sys: 'lrt', name: '洛杉矶蓝线初代轻轨车（日本车辆 P865）', short: '蓝线 P865', from: 1985, to: 2012, cap: 200, price: 285, ops: 0.96, life: 30, max: 3, kmh: 90, look: 'steel', lookX: { band: '#0072bc' }, desc: '1990 年蓝线通车时结束洛杉矶无轨时代的高地板铰接轻轨车，三节重联飞驰长滩与市中心' }),
+    M({ id: 'la-p2000', maps: ['la'], sys: 'lrt', name: '洛杉矶西门子 P2000 现代轻轨车', short: '西门子 P2000', from: 1998, to: 2018, cap: 215, price: 320, ops: 0.91, life: 30, max: 3, kmh: 90, look: 'steel', lookX: { band: '#58a618' }, desc: '广泛投入绿线与蓝线的高速铰接轻轨列车，适应洛杉矶高速中间带长站距快速奔跑' }),
+    M({ id: 'la-p2550', maps: ['la'], sys: 'lrt', name: '洛杉矶安萨尔多 P2550 轻轨车', short: 'P2550 轻轨', from: 2008, to: 2024, cap: 225, price: 340, ops: 0.88, life: 35, max: 3, kmh: 90, look: 'whiteNew', lookX: { band: '#fdb913' }, desc: '专为金线帕萨迪纳与东洛杉矶延伸引进的不锈钢轻轨车，醒目的橙黄加州涂装' }),
+    M({ id: 'la-p3010', maps: ['la'], sys: 'lrt', name: '洛杉矶近畿车辆 P3010 新一代轻轨车', short: 'P3010 轻轨', from: 2016, to: 9999, cap: 235, price: 365, ops: 0.83, life: 35, max: 3, kmh: 90, look: 'whiteNew', lookX: { band: '#ff6600' }, desc: 'LA Metro 规模最大的现役现代轻轨车队，服务博览线圣莫尼卡、区域联通与 K 线 LAX 机场线' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
@@ -320,6 +337,9 @@
     'rm-mr': ['metro', { panto: true }], 'rm-ma': ['metro', { panto: true }], 'rm-caf': ['metro', { panto: true }], 'rm-c-auto': ['metro', { panto: true, cab: 'glass' }],   // 罗马地铁受电弓车与 C 线无人车
     'rm-tram-stanga': ['tram', { car: 20, sec: 2, floor: 0.48, w: 2.4 }], 'rm-tram-cityway': ['tram', { car: 31, sec: 5, w: 2.4 }],   // 罗马 ATAC 电车
     'is-abb': ['metro', { panto: true }], 'is-auto': ['metro', { panto: true, cab: 'glass' }], 'is-t1-citadis': ['tram', { car: 32, sec: 5, w: 2.65 }],   // 伊斯坦布尔地铁与 T1 电车
+    'ts-tram-classic': ['tram', { car: 30, sec: 5, w: 2.65 }], 'ts-tram-tianshui': ['tram', { car: 35, sec: 5, w: 2.65 }],   // 天水藉河与「天水号」五模块低地板有轨电车
+    'mz-lrt-mhi': ['apm', {}], 'mz-lrt-next': ['apm', {}],   // 澳门轻轨全自动无人驾驶胶轮列车（三菱重工 Ocean Cruiser）
+    'la-p865': ['lrv', { car: 27, sec: 2, panto: true }], 'la-p2000': ['lrv', { car: 27, sec: 2, panto: true }], 'la-p2550': ['lrv', { car: 27, sec: 2, panto: true }], 'la-p3010': ['lrv', { car: 27, sec: 2, panto: true }],   // 洛杉矶 LA Metro 高地板铰接轻轨车队
     'sg-cx100': ['apm', {}], 'sg-crystal': ['apm', {}],   // 新加坡轻轨：胶轮全自动车
     'sy-millennium': ['deck2', {}], 'sy-waratah': ['deck2', {}],
     'ld-steam': ['steam', {}],

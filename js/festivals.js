@@ -55,6 +55,9 @@
     sffleet: { name: '旧金山舰队周', date: RULE.fixed(10, 10), win: [-1, 1], fw: [0], deco: ['lights'], tip: '十月旧金山舰队周与湾岸飞行表演，今晚旧金山湾上空放烟花' },
     berlinlights: { name: '柏林灯光节', date: RULE.fixed(10, 10), win: [-2, 4], fw: [0], deco: ['lights'], tip: '十月柏林灯光节期间勃兰登堡门与电视塔等地标夜间亮起艺术灯影，今晚施普雷河畔放烟花' },
     shamnessim: { name: '闻风节', date: RULE.fixed(4, 20), win: [0, 0], fw: [0], deco: ['fanous'], tip: '埃及春季传统闻风节到来，市民齐聚尼罗河畔与公园踏青，今晚河面放烟花' },
+    tsfuxi: { name: '公祭伏羲大典', date: RULE.fixed(6, 22), win: [-1, 1], fw: [0], deco: ['lantern'], tip: '夏至天水公祭中华人文始祖伏羲大典盛大举行，秦州古城挂满红灯笼，今晚藉河畔放烟花' },
+    mzfireworks: { name: '澳门国际烟花比赛汇演', date: RULE.fixed(9, 25), win: [-1, 2], fw: [0], deco: ['lights'], tip: '九月澳门国际烟花比赛汇演点亮南湾与十字门海面，澳珠两岸共赏海空烟花' },
+    laoscars: { name: '好莱坞星光盛典', date: RULE.fixed(3, 10), win: [-1, 1], fw: [0], deco: ['lights'], tip: '三月好莱坞星光盛典与颁奖季热潮席卷洛杉矶，今晚市中心与海湾上空放烟花' },
   };
   const F = CM.Festivals = { CAT: CAT };
   // 当天在过的节日：[{ id, c, off（距节日当天的天数）, fw（今天放烟花） }]

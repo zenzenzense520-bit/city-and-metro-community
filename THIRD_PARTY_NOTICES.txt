@@ -37,8 +37,11 @@ js/geo_wz.js (Wenzhou, community extension via Overpass with coastline data),
 js/geo_sf.js (San Francisco, community extension via Overpass with coastline data),
 js/geo_cr.js (Cairo, community extension via Overpass),
 js/geo_bl.js (Berlin, community extension via Overpass),
-js/geo_rm.js (Rome, community extension via Overpass with coastline data)
-and js/geo_is.js (Istanbul, community extension via Overpass with coastline data)
+js/geo_rm.js (Rome, community extension via Overpass with coastline data),
+js/geo_is.js (Istanbul, community extension via Overpass with coastline data),
+js/geo_ts.js (Tianshui, community extension via Overpass),
+js/geo_mz.js (Macao–Zhuhai, community extension via Overpass with coastline data)
+and js/geo_la.js (Los Angeles, community extension via Overpass with coastline data)
 contain preprocessed OpenStreetMap geographic data, including waterways, roads,
 railways, green areas, boundaries and place names.
 That database remains available under ODbL 1.0. The game's non-commercial

@@ -1212,6 +1212,113 @@ function translateIs(tags) {
   return clean || raw;
 }
 
+// 澳门—珠海中文规范化：剥离澳门双语葡文后缀并转简体，区分澳门轻轨站名
+const MZ_DICT = {
+  '機場': '澳门机场', '机场': '澳门机场',
+  '橫琴': '横琴口岸', '横琴': '横琴',
+  '媽閣': '妈阁', '排角': '排角', '路氹西': '路氹西', '路氹東': '路氹东',
+  '蓮花': '莲花', '東亞運': '东亚运', '運動場': '运动场', '馬會': '马会',
+  '氹仔碼頭': '氹仔码头', '協和醫院': '协和医院', '石排灣': '石排湾', '海洋': '海洋', '科大': '科大',
+  '花地瑪堂區': '花地玛堂区', '花王堂區': '花王堂区', '大堂區': '大堂区',
+  '望德堂區': '望德堂区', '風順堂區': '风顺堂区', '嘉模堂區': '嘉模堂区',
+  '聖方濟各堂區': '圣方济各堂区', '路氹填海區': '路氹填海区',
+};
+
+function translateMz(tags) {
+  const raw = (tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim();
+  // 若以汉字开头后跟葡文/英文（如 "媽閣 Barra"、"氹仔碼頭 Terminal Marítimo da Taipa"），仅保留中文部分
+  const zhHead = /^[\u4e00-\u9fff][\u4e00-\u9fff0-9·\-（）()]*(?:\s+[A-Za-zÀ-ÿ].*)$/.test(raw)
+    ? raw.replace(/\s+[A-Za-zÀ-ÿ].*$/, '').trim()
+    : raw;
+  // 澳门轻轨横琴站（有葡文名 Hengqin 或为轻轨站点）命名为横琴口岸以与珠机城际横琴站区分
+  if (zhHead === '橫琴' && /Hengqin|輕軌|轻轨/i.test((tags.name || '') + ' ' + (tags.operator || '') + ' ' + (tags.network || ''))) return '横琴口岸';
+  if (MZ_DICT[zhHead]) return MZ_DICT[zhHead];
+  return toSimp(zhHead);
+}
+
+// 洛杉矶英文地名/站名常用简体中文映射表
+const LA_DICT = {
+  // 城市与片区
+  'Los Angeles': '洛杉矶', 'Santa Monica': '圣莫尼卡', 'Beverly Hills': '比佛利山',
+  'West Hollywood': '西好莱坞', 'Culver City': '卡尔弗城', 'Inglewood': '英格尔伍德',
+  'El Segundo': '埃尔塞贡多', 'Manhattan Beach': '曼哈顿海滩', 'Hermosa Beach': '赫莫萨海滩',
+  'Redondo Beach': '雷东多海滩', 'Torrance': '托伦斯', 'Hawthorne': '霍索恩',
+  'Gardena': '加迪纳', 'Lawndale': '朗代尔', 'Lomita': '洛米塔',
+  'Compton': '康普顿', 'Carson': '卡森', 'Long Beach': '长滩', 'Signal Hill': '信号山',
+  'Lakewood': '莱克伍德', 'Lynwood': '林伍德', 'South Gate': '南门', 'Paramount': '派拉蒙',
+  'Bellflower': '贝尔弗劳尔', 'Downey': '唐尼', 'Norwalk': '诺沃克', 'Cerritos': '喜瑞都',
+  'Pasadena': '帕萨迪纳', 'South Pasadena': '南帕萨迪纳', 'Alhambra': '阿尔罕布拉',
+  'Monterey Park': '蒙特雷公园', 'San Gabriel': '圣盖博', 'Montebello': '蒙特贝洛',
+  'Commerce': '商业城', 'Vernon': '弗农', 'Whittier': '惠蒂尔', 'Pico Rivera': '皮科里韦拉',
+  'Glendale': '格伦代尔', 'Burbank': '伯班克', 'La Cañada Flintridge': '拉肯亚达',
+  'Rancho Palos Verdes': '帕洛斯弗迪斯牧场', 'Palos Verdes Estates': '帕洛斯弗迪斯庄园',
+  'Rolling Hills': '罗林希尔斯', 'Rolling Hills Estates': '罗林希尔斯庄园',
+  'Hollywood': '好莱坞', 'North Hollywood': '北好莱坞', 'Westwood': '西木区（UCLA）',
+  'Century City': '世纪城', 'Koreatown': '韩国城', 'Venice': '威尼斯海滩',
+  'Marina del Rey': '玛丽安德尔湾', 'Playa Vista': '普拉亚维斯塔', 'Westchester': '威彻斯特',
+  'Van Nuys': '范奈斯', 'Sherman Oaks': '谢尔曼奥克斯', 'Studio City': '影城',
+  'Echo Park': '回声公园', 'Silver Lake': '银湖', 'East Los Angeles': '东洛杉矶',
+  'San Pedro': '圣佩德罗', 'Wilmington': '威尔明顿', 'Watts': '瓦茨',
+  // LA Metro 地铁与轻轨车站
+  'Union Station': '联合车站', 'Los Angeles Union Station': '洛杉矶联合车站',
+  'Civic Center/Grand Park': '市政中心/大公园', 'Pershing Square': '潘兴广场',
+  '7th Street/Metro Center': '第七街/地铁中心', 'Westlake/MacArthur Park': '西湖/麦克阿瑟公园',
+  'Wilshire/Vermont': '威尔希尔/佛蒙特', 'Wilshire/Normandie': '威尔希尔/诺曼底',
+  'Wilshire/Western': '威尔希尔/西部大道', 'Wilshire/La Brea': '威尔希尔/拉布雷亚',
+  'Wilshire/Fairfax': '威尔希尔/费尔法克斯', 'Wilshire/La Cienega': '威尔希尔/拉谢内加',
+  'Vermont/Beverly': '佛蒙特/比佛利', 'Vermont/Santa Monica': '佛蒙特/圣莫尼卡',
+  'Vermont/Sunset': '佛蒙特/日落大道', 'Hollywood/Western': '好莱坞/西部大道',
+  'Hollywood/Vine': '好莱坞/藤街', 'Hollywood/Highland': '好莱坞/高地',
+  'Universal City/Studio City': '环球影城',
+  'Grand Avenue Arts/Bunker Hill': '大马路艺术/邦克山', 'Historic Broadway': '历史百老汇',
+  'Little Tokyo/Arts District': '小东京/艺术区', 'Chinatown': '洛杉矶唐人街',
+  'Lincoln/Cypress': '林肯/赛普拉斯', 'Heritage Square': '遗产广场',
+  'Southwest Museum': '西南博物馆', 'Highland Park': '高地公园',
+  'Fillmore': '菲尔莫尔', 'Del Mar': '德尔马（帕萨迪纳）', 'Memorial Park': '纪念公园（帕萨迪纳）',
+  'Lake': '莱克大道', 'Allen': '艾伦大道', 'Sierra Madre Villa': '马德雷山别墅',
+  'Pico': '皮科（会展中心）', 'LATTC/Ortho Institute': '洛杉矶技院', 'Grand/LATTC': '格兰德/技院',
+  'Jefferson/USC': '杰斐逊/南加大', 'Expo Park/USC': '博览公园/南加大',
+  'Expo/Vermont': '博览/佛蒙特', 'Expo/Western': '博览/西部大道',
+  'Expo/Crenshaw': '博览/克伦肖', 'Farmdale': '法姆代尔', 'Expo/La Brea': '博览/拉布雷亚',
+  'La Cienega/Jefferson': '拉谢内加/杰斐逊', 'Palms': '帕尔姆斯',
+  'Westwood/Rancho Park': '西木/兰乔公园', 'Expo/Sepulveda': '博览/塞普尔韦达',
+  'Expo/Bundy': '博览/邦迪', '26th Street/Bergamot': '26 街/佛手柑',
+  '17th Street/SMC': '17 街/圣莫尼卡学院', 'Downtown Santa Monica': '圣莫尼卡市中心',
+  'San Pedro Street': '圣佩德罗街', 'Washington': '华盛顿大道', 'Vernon': '弗农',
+  'Slauson': '斯劳森', 'Florence': '佛罗伦萨', 'Firestone': '费尔斯通',
+  '103rd Street/Watts Towers': '103 街/瓦茨塔', 'Willowbrook/Rosa Parks': '威洛布鲁克/罗莎帕克斯',
+  'Artesia': '阿蒂西亚', 'Del Amo': '德尔阿莫', 'Wardlow': '沃德洛',
+  'Willow Street': '威洛街', 'Pacific Coast Highway': '太平洋海岸公路', 'Anaheim Street': '阿纳海姆街',
+  '5th Street': '长滩 5 街', '1st Street': '长滩 1 街', 'Pacific Avenue': '太平洋大道',
+  'Downtown Long Beach': '长滩市中心',
+  'Pico/Aliso': '皮科/阿利索', 'Mariachi Plaza': '街头乐队广场', 'Soto': '索托',
+  'Indiana': '印第安纳', 'Maravilla': '马拉维拉', 'East LA Civic Center': '东洛杉矶市政中心',
+  'Atlantic': '大西洋大道',
+  'LAX/Metro Transit Center': '洛杉矶国际机场枢纽', 'Aviation/Century': '航空/世纪大道',
+  'Aviation/Imperial': '航空/帝国大道', 'Westchester/Veterans': '威彻斯特/退伍军人',
+  'Downtown Inglewood': '英格尔伍德市中心', 'Fairview Heights': '费尔维尤高地',
+  'Hyde Park': '海德公园', 'Leimert Park': '莱默特公园', 'Martin Luther King Jr.': '马丁·路德·金',
+  'Mariposa': '马里波萨', 'Douglas': '道格拉斯', 'Hawthorne/Lennox': '霍索恩/伦诺克斯',
+  'Crenshaw': '克伦肖', 'Vermont/Athens': '佛蒙特/雅典', 'Harbor Freeway': '海港高速',
+  'Avalon': '阿瓦隆', 'Lakewood Boulevard': '莱克伍德大道',
+  'Burbank Airport–South': '伯班克机场南', 'Burbank Airport–North': '伯班克机场北',
+  'Downtown Burbank': '伯班克市中心', 'Cal State LA': '加州州立大学洛杉矶',
+  'Montebello/Commerce': '蒙特贝洛/商业城', 'Norwalk/Santa Fe Springs': '诺沃克/圣菲斯普林斯',
+  // 水系与公园
+  'Los Angeles River': '洛杉矶河', 'Ballona Creek': '巴洛纳溪', 'San Gabriel River': '圣盖博河',
+  'Griffith Park': '格里菲斯公园', 'Exposition Park': '博览会公园', 'Topanga State Park': '托潘加州立公园',
+};
+
+function translateLa(tags) {
+  const raw = (tags.name || '').trim();
+  const clean = raw.replace(/\s+(?:Metro\s+)?(?:Station|Transit Center)$/i, '').trim();
+  if (LA_DICT[raw]) return LA_DICT[raw];
+  if (LA_DICT[clean]) return LA_DICT[clean];
+  const zh = (tags['name:zh-Hans'] || tags['name:zh'] || '').trim();
+  if (zh) return toSimp(zh);
+  return clean || raw;
+}
+
 // 严格按方向缝合海岸线（OSM 约定：沿 natural=coastline 前进方向左手边为陆地，右手边为海洋，不可反转）
 function stitchDirected(segments) {
   const rings = [];
@@ -1771,6 +1878,56 @@ const CITIES = {
       return translateIs(tags);
     },
   },
+  ts: {
+    id: 'ts',
+    title: '天水',
+    W: 144,
+    H: 96,
+    ZONE: 4,
+    proj: { lon0: 105.62, lat0: 34.67, kx: 365.73, ky: 444.1 },
+    includeTramStops: true,
+    roadSplits: 1,
+    streetSplits: 1,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  mz: {
+    id: 'mz',
+    title: '澳门—珠海',
+    W: 120,
+    H: 148,
+    ZONE: 4,
+    proj: { lon0: 113.37, lat0: 22.40, kx: 411.09, ky: 444.1 },
+    coastal: true,
+    seaName: '南海与珠江口',
+    landCheck: [[22.2550, 113.5650], [22.1980, 113.5450], [22.1350, 113.5250]], // 珠海香洲 + 澳门半岛 + 横琴岛三点校验
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return translateMz(tags);
+    },
+  },
+  la: {
+    id: 'la',
+    title: '洛杉矶',
+    W: 184,
+    H: 204,
+    ZONE: 4,
+    proj: { lon0: -118.54, lat0: 34.215, kx: 368.24, ky: 444.1 },
+    coastal: true,
+    seaName: '太平洋与圣莫尼卡湾',
+    landCheck: [[34.0522, -118.2437], [33.7701, -118.1937], [34.1685, -118.3768]], // 洛杉矶市中心 + 长滩 + 北好莱坞三点校验
+    skipAdmin6: true,
+    roadSplits: 2,
+    streetSplits: 3,
+    greenSplits: 2,
+    pickName(tags) {
+      return translateLa(tags);
+    },
+  },
 };
 
 function getBBox(cfg, padDeg = 0.015) {
@@ -1982,6 +2139,7 @@ out geom qt;`) : [];
   nwr["station"="subway"](${b});
   nwr["railway"="station"](${b});
   node["railway"="halt"](${b});
+  ${cfg.includeTramStops ? `node["railway"="tram_stop"](${b});` : ''}
   node["place"~"^(suburb|town|borough|district|quarter|neighbourhood|village)$"](${b});
 );
 out center tags qt;`);
@@ -2038,9 +2196,9 @@ out geom qt;`);
     }
 
     // 3. 支路与街巷（streets）
-    const denseMetro = ['os', 'bs', 'sf', 'cr', 'bl', 'rm', 'is'].includes(cityId);
-    const streetEps = cityId === 'mo' ? 0.05 : (denseMetro ? 0.045 : 0.035);
-    const minStreetLen = cityId === 'mo' ? 0.18 : (['sf', 'cr', 'bl', 'rm', 'is'].includes(cityId) ? 0.14 : (denseMetro ? 0.12 : 0.08));
+    const denseMetro = ['os', 'bs', 'sf', 'cr', 'bl', 'rm', 'is', 'la'].includes(cityId);
+    const streetEps = (cityId === 'mo' || cityId === 'la') ? 0.05 : (denseMetro ? 0.045 : 0.035);
+    const minStreetLen = cityId === 'mo' ? 0.18 : (cityId === 'la' ? 0.19 : (['sf', 'cr', 'bl', 'rm', 'is'].includes(cityId) ? 0.14 : (denseMetro ? 0.12 : 0.08)));
     const streetEncs = [];
     for (const el of streetEls) {
       if (el.type !== 'way' || !el.geometry || el.geometry.length < 2) continue;
@@ -2124,10 +2282,10 @@ out geom qt;`);
       const [x, y] = toXY(lat, lon);
       if (x < 0.5 || x > cfg.W - 0.5 || y < 0.5 || y > cfg.H - 0.5) continue;
       let kind = -1;
-      if (t.station === 'subway' || t.subway === 'yes') kind = 0;
+      if (t.station === 'subway' || t.subway === 'yes' || (cfg.includeTramStops && t.railway === 'tram_stop')) kind = 0;
       else if (t.railway === 'station' || t.railway === 'halt') {
         const netOp = (t.network || '') + ' ' + (t.operator || '');
-        if (t.station === 'light_rail' || t.station === 'monorail' || t.station === 'maglev' || t.light_rail === 'yes' || t.monorail === 'yes' || /高雄捷运|高雄捷運|温州轨道|溫州軌道|长沙磁浮|長沙磁浮|BART|Bay Area Rapid Transit|Muni|Cairo Metro|Metropolitana|Metro İstanbul|BVG/.test(netOp)) kind = 0;
+        if (t.station === 'light_rail' || t.station === 'monorail' || t.station === 'maglev' || t.light_rail === 'yes' || t.monorail === 'yes' || /高雄捷运|高雄捷運|温州轨道|溫州軌道|长沙磁浮|長沙磁浮|澳门轻轨|澳門輕軌|Macao Light|BART|Bay Area Rapid Transit|Muni|Cairo Metro|Metropolitana|Metro İstanbul|BVG|Los Angeles County Metropolitan|LACMTA|LA Metro|Metro Rail/.test(netOp)) kind = 0;
         else kind = 1;
       } else if (['suburb', 'town', 'borough', 'district'].includes(t.place)) kind = 2;
       else if (['quarter', 'neighbourhood', 'village'].includes(t.place)) kind = 3;
@@ -2139,7 +2297,7 @@ out geom qt;`);
         if (/[A-Z]\d?口$/.test(nm) || /(?:中学校|小学校|高等学校|厂房)$/.test(nm) || /^\d+#/.test(nm) || /^[A-Z]区$/.test(nm)) continue;
         nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|未开放|暂未开通|暂缓开通|施工中|预留)\s*[）)]\s*/g, '').trim();
         nm = nm.replace(/(地铁站|轨道交通站|捷运站)$/, '').trim() || nm;
-        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站|动物园站|十字站|拉美西斯站|开罗站|轨道站|国王街站)$/.test(nm)) {
+        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站|动物园站|十字站|拉美西斯站|开罗站|轨道站|国王街站|天水站|珠海站)$/.test(nm)) {
           nm = nm.slice(0, -1);
         }
       }
