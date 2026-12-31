@@ -297,7 +297,7 @@
         inflation: [[2000, 0.026], [2010, 0.036], [2020, 0.024], [2027, 0.02]],
       }),
       ops: Object.assign({}, CM.CFG.ops, { carKmCost: 0.0015, stationDaily: { S: 1.3, M: 2.2, L: 3.6 }, inflation: [[2000, 0.026], [2015, 0.030], [2027, 0.02]] }),
-      fareDefault: { mode: 'dist', base: 2, step: 1, stepKm: 6, cap: 10 }, fareRange: { min: 0, max: 16, step: 0.5, scale: true },
+      fareDefault: { mode: 'flat', flat: 2 }, fareRange: { min: 0, max: 10, step: 0.1, scale: true },
       economy: Object.assign({}, CM.CFG.economy, {
         startFunds: 240000,
         grantBase: [[2000, 6200], [2008, 10800], [2015, 17500], [2020, 22500], [2025, 25500], [2035, 27800], [2050, 29000]],

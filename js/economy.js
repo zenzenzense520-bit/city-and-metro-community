@@ -664,10 +664,11 @@
   // 否则 1960 年约 80 法郎的票价读档后变成 1 法郎
   Economy.normFare = function (f) {
     const R = CFG.fareRange, D = CFG.fareDist, newDist = !!f && f.mode === 'dist' && f.km0 != null, max = R.scale ? Infinity : R.max;
+    if (newDist && (f.flat == null || !isFinite(+f.flat)) && (f.inc == null || !isFinite(+f.inc))) return Economy.defaultFare();
     let v = f ? (f.mode === 'flat' || newDist ? f.flat : f.base) : CFG.fareDefault.flat;
-    if (!isFinite(v)) v = CFG.fareDefault.flat;
+    if (v == null || !isFinite(+v)) v = CFG.fareDefault.flat;
     if (!newDist) return { mode: 'flat', flat: U.clamp(Math.round(v / R.step) * R.step, R.min, max) };
-    const num = function (x, d) { x = +x; return isFinite(x) ? x : d; };
+    const num = function (x, d) { if (x == null) return d; x = +x; return isFinite(x) ? x : d; };
     const flat = fareQ(v, R.min, max), cap = fareQ(num(f.cap, 0), 0, max * 5);
     return { mode: 'dist', flat: flat, km0: U.clamp(num(f.km0, D.km0), 0, 50), step: U.clamp(num(f.step, D.step), 0.5, 50),
       inc: fareQ(num(f.inc, 0), 0, max), cap: cap > 0 ? Math.max(flat, cap) : 0 };

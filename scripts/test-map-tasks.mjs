@@ -165,6 +165,13 @@ for (const id of requested.length ? requested : Object.keys(C.MAPS)) {
   const g = { city, tasks, mapId: id, clock: { y: year, m: 1, d: 1 }, ym() { return U.ymIndex(this.clock.y, this.clock.m); },
     econ: new C.Economy('challenge', year, 1), model: { net: null, trafficReady: () => true },
     compiled: { stations: [], serviced: [], routes: [] } };
+  // Guard against misconfigured fareDefault (missing finite `flat`) causing NaN fares & zero ridership
+  const f = g.econ.fare;
+  assert.ok(Number.isFinite(C.CFG.fareDefault?.flat) && C.CFG.fareDefault.flat > 0, id + ' invalid fareDefault.flat');
+  assert.ok(Number.isFinite(f.flat) && f.flat > 0, id + ' invalid default fare.flat: ' + JSON.stringify(f));
+  if (f.mode === 'dist') assert.ok(Number.isFinite(f.km0) && Number.isFinite(f.step) && Number.isFinite(f.inc) && Number.isFinite(f.cap), id + ' invalid dist fare: ' + JSON.stringify(f));
+  assert.ok(Number.isFinite(C.Model.fareRef(year)) && C.Model.fareRef(year) > 0, id + ' invalid fareRef');
+  assert.ok(Number.isFinite(C.Model.fareAt(f, 10)) && C.Model.fareAt(f, 10) > 0, id + ' invalid fareAt(10)');
   const local = T.cityMissions(g);
   if (id === 'tutorial') { assert.equal(local.length, 0); continue; }
   cities++;
