@@ -36,7 +36,7 @@ jobs:
         run: node scripts/verify-game.mjs --dist
 
       - name: Verify community city map tasks
-        run: node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz sf cr bl rm is ts mz la
+        run: node scripts/test-map-tasks.mjs lz mo dl ur xa jn nb sn cc hb bs os pb kh cs wz sf cr bl rm is ts mz la ly zz hh ty xz sj
 
       - name: Run city balance regression checks
         run: node scripts/test-city-balance.mjs

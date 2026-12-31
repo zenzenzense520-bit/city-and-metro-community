@@ -58,6 +58,12 @@
     tsfuxi: { name: '公祭伏羲大典', date: RULE.fixed(6, 22), win: [-1, 1], fw: [0], deco: ['lantern'], tip: '夏至天水公祭中华人文始祖伏羲大典盛大举行，秦州古城挂满红灯笼，今晚藉河畔放烟花' },
     mzfireworks: { name: '澳门国际烟花比赛汇演', date: RULE.fixed(9, 25), win: [-1, 2], fw: [0], deco: ['lights'], tip: '九月澳门国际烟花比赛汇演点亮南湾与十字门海面，澳珠两岸共赏海空烟花' },
     laoscars: { name: '好莱坞星光盛典', date: RULE.fixed(3, 10), win: [-1, 1], fw: [0], deco: ['lights'], tip: '三月好莱坞星光盛典与颁奖季热潮席卷洛杉矶，今晚市中心与海湾上空放烟花' },
+    lypeony: { name: '中国洛阳牡丹文化节', date: RULE.fixed(4, 10), win: [-2, 5], fw: [0], deco: ['lantern'], tip: '四月洛阳国色天香牡丹花会启幕，王城公园与洛邑古城挂满红灯笼，今晚洛河畔放烟花' },
+    zzhuangdi: { name: '黄帝故里拜祖大典', date: RULE.fixed(4, 1), win: [-1, 1], fw: [0], deco: ['lantern'], tip: '农历三月初三黄帝故里拜祖大典举行，郑东如意湖与老城挂起红灯笼，今晚湖畔放烟花' },
+    hhnadam: { name: '昭君文化节与那达慕', date: RULE.fixed(7, 20), win: [-1, 2], fw: [0], deco: ['lights'], tip: '盛夏敕勒川草原那达慕与昭君文化节开幕，全城亮起彩灯，今晚青城水岸放烟花' },
+    tyjinci: { name: '太原晋祠庙会与龙城之夜', date: RULE.fixed(8, 15), win: [-1, 1], fw: [0], deco: ['lantern'], tip: '太原晋祠古庙会与长风文化节热闹开场，迎泽大街挂满红灯笼，今晚汾河两岸放烟花' },
+    xzhan: { name: '彭城汉文化旅游节', date: RULE.fixed(10, 18), win: [-1, 2], fw: [0], deco: ['lantern'], tip: '大风歌起彭城汉文化节开幕，云龙湖畔与老城挂起红灯笼，今晚云龙湖面放烟花' },
+    sjzhengding: { name: '正定古城文化节', date: RULE.fixed(9, 28), win: [-1, 1], fw: [0], deco: ['lantern'], tip: '千年古城正定举办九楼四塔文化旅游节，南城门与主城挂满红灯笼，今晚滹沱河畔放烟花' },
   };
   const F = CM.Festivals = { CAT: CAT };
   // 当天在过的节日：[{ id, c, off（距节日当天的天数）, fw（今天放烟花） }]

@@ -1928,6 +1928,90 @@ const CITIES = {
       return translateLa(tags);
     },
   },
+  ly: {
+    id: 'ly',
+    title: '洛阳',
+    W: 140,
+    H: 116,
+    ZONE: 4,
+    proj: { lon0: 112.28, lat0: 34.77, kx: 365.34, ky: 444.1 },
+    roadSplits: 1,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  zz: {
+    id: 'zz',
+    title: '郑州',
+    W: 164,
+    H: 184,
+    ZONE: 4,
+    proj: { lon0: 113.49, lat0: 34.91, kx: 365.07, ky: 444.1 },
+    roadSplits: 2,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  hh: {
+    id: 'hh',
+    title: '呼和浩特',
+    W: 120,
+    H: 92,
+    ZONE: 4,
+    proj: { lon0: 111.54, lat0: 40.91, kx: 336.13, ky: 444.1 },
+    roadSplits: 1,
+    streetSplits: 1,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  ty: {
+    id: 'ty',
+    title: '太原',
+    W: 104,
+    H: 124,
+    ZONE: 4,
+    proj: { lon0: 112.39, lat0: 37.96, kx: 350.81, ky: 444.1 },
+    roadSplits: 1,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  xz: {
+    id: 'xz',
+    title: '徐州',
+    W: 120,
+    H: 92,
+    ZONE: 4,
+    proj: { lon0: 117.06, lat0: 34.355, kx: 367.07, ky: 444.1 },
+    roadSplits: 1,
+    streetSplits: 1,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
+  sj: {
+    id: 'sj',
+    title: '石家庄',
+    W: 132,
+    H: 108,
+    ZONE: 4,
+    proj: { lon0: 114.32, lat0: 38.19, kx: 349.64, ky: 444.1 },
+    roadSplits: 1,
+    streetSplits: 2,
+    greenSplits: 1,
+    pickName(tags) {
+      return toSimp((tags['name:zh-Hans'] || tags['name:zh-CN'] || tags['name:zh'] || tags.name || '').trim());
+    },
+  },
 };
 
 function getBBox(cfg, padDeg = 0.015) {
@@ -2297,7 +2381,7 @@ out geom qt;`);
         if (/[A-Z]\d?口$/.test(nm) || /(?:中学校|小学校|高等学校|厂房)$/.test(nm) || /^\d+#/.test(nm) || /^[A-Z]区$/.test(nm)) continue;
         nm = nm.replace(/\s*[（(]\s*(?:在建|建设中|规划中?|未开通|未开放|暂未开通|暂缓开通|施工中|预留)\s*[）)]\s*/g, '').trim();
         nm = nm.replace(/(地铁站|轨道交通站|捷运站)$/, '').trim() || nm;
-        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站|动物园站|十字站|拉美西斯站|开罗站|轨道站|国王街站|天水站|珠海站)$/.test(nm)) {
+        if (nm.endsWith('站') && nm.length >= 3 && !/(火车站|客运站|总站|车站|东站|西站|南站|北站|河港站|釜山站|大阪站|高雄站|长沙站|温州站|动物园站|十字站|拉美西斯站|开罗站|轨道站|国王街站|天水站|珠海站|洛阳站|郑州站|呼和浩特站|太原站|徐州站|石家庄站)$/.test(nm)) {
           nm = nm.slice(0, -1);
         }
       }

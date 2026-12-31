@@ -298,6 +298,31 @@
     M({ id: 'la-p2000', maps: ['la'], sys: 'lrt', name: '洛杉矶西门子 P2000 现代轻轨车', short: '西门子 P2000', from: 1998, to: 2018, cap: 215, price: 320, ops: 0.91, life: 30, max: 3, kmh: 90, look: 'steel', lookX: { band: '#58a618' }, desc: '广泛投入绿线与蓝线的高速铰接轻轨列车，适应洛杉矶高速中间带长站距快速奔跑' }),
     M({ id: 'la-p2550', maps: ['la'], sys: 'lrt', name: '洛杉矶安萨尔多 P2550 轻轨车', short: 'P2550 轻轨', from: 2008, to: 2024, cap: 225, price: 340, ops: 0.88, life: 35, max: 3, kmh: 90, look: 'whiteNew', lookX: { band: '#fdb913' }, desc: '专为金线帕萨迪纳与东洛杉矶延伸引进的不锈钢轻轨车，醒目的橙黄加州涂装' }),
     M({ id: 'la-p3010', maps: ['la'], sys: 'lrt', name: '洛杉矶近畿车辆 P3010 新一代轻轨车', short: 'P3010 轻轨', from: 2016, to: 9999, cap: 235, price: 365, ops: 0.83, life: 35, max: 3, kmh: 90, look: 'whiteNew', lookX: { band: '#ff6600' }, desc: 'LA Metro 规模最大的现役现代轻轨车队，服务博览线圣莫尼卡、区域联通与 K 线 LAX 机场线' }),
+    // 洛阳（社区扩展）：1/2 号线牡丹 B 型车与龙门伊滨 100 km/h 快线车
+    M({ id: 'ly-b1', maps: ['ly'], name: '洛阳地铁 1 号线牡丹红 B 型车', short: '洛阳 1 号线 B 型', from: 2000, to: 9999, cap: 255, price: 370, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#e4002b' }, desc: '中车南京浦镇洛阳基地本土制造的 6 节不锈钢 B 型车，流线车头融入牡丹红与隋唐纹样' }),
+    M({ id: 'ly-b2', maps: ['ly'], name: '洛阳地铁 2 号线 B 型车', short: '洛阳 2 号线 B 型', from: 2012, to: 9999, cap: 260, price: 390, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#0072bc' }, desc: '面向跨洛河、串联洛阳火车站与龙门高铁站南北走廊的节能 6 节 B 型列车' }),
+    M({ id: 'ly-fast', maps: ['ly'], name: '洛阳龙门伊滨 100 km/h 快线车', short: '龙门伊滨快线', from: 2018, to: 9999, cap: 265, price: 425, ops: 0.83, life: 35, max: 6, kmh: 100, look: 'future', lookX: { band: '#009e49' }, desc: '最高 100 km/h 的市域快线 B 型车，高效衔接老城、洛南、伊滨新城与北郊机场' }),
+    // 郑州（社区扩展）：1/2 号线 B 型车、5 号环线大运量 A 型车、GoA4 全自动 A 型车与 140 km/h 航空港市域快线车
+    M({ id: 'zz-b1', maps: ['zz'], name: '郑州地铁 1/2 号线 B 型车', short: '郑州 B 型', from: 2000, to: 9999, cap: 255, price: 375, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d62828' }, desc: '中原首条地铁 1 号线与 2 号线主力 6 节不锈钢 B 型车，承担二七广场与郑东 CBD 骨干通勤' }),
+    M({ id: 'zz-a5', maps: ['zz'], name: '郑州地铁 5 号环线大运量 A 型车', short: '5 号环线 A 型', from: 2012, to: 9999, cap: 315, price: 430, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#009e49' }, desc: '专为中原第一大环线 5 号线打造的大运量 6 节 A 型车，高效应对郑州东站与主城密集换乘' }),
+    M({ id: 'zz-auto', maps: ['zz'], name: '郑州地铁新一代 GoA4 全自动 A 型车', short: '郑州全自动 A 型', from: 2020, to: 9999, cap: 320, price: 460, ops: 0.81, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#f39800' }, desc: '面向主城加密与防汛韧性升级打造的新一代 GoA4 全自动无人驾驶 6 节 A 型列车' }),
+    M({ id: 'zz-rapid', maps: ['zz'], sys: 'rapid', name: '郑州航空港 / 郑许 140 km/h 市域快线车', short: '航空港市域快车', from: 2017, to: 9999, cap: 245, price: 455, ops: 0.85, life: 35, max: 6, kmh: 140, look: 'future', lookX: { band: '#0072bc' }, desc: '最高 140 km/h 的市域快线交流列车，半小时贯通主城、新郑国际机场 T2 与国家级航空港区' }),
+    // 呼和浩特（社区扩展）：高寒防冻 1/2 号线 B 型车与敕勒川空港快线车
+    M({ id: 'hh-b1', maps: ['hh'], name: '呼和浩特地铁 1 号线高寒 B 型车', short: '草原红 B 型', from: 2000, to: 9999, cap: 255, price: 380, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d62828' }, desc: '针对塞外零下二十余度严寒打造的高寒 6 节 B 型车，草原红腰带奔驰于新华大街东西走廊' }),
+    M({ id: 'hh-b2', maps: ['hh'], name: '呼和浩特地铁 2 号线青城蓝防寒车', short: '青城蓝 B 型', from: 2015, to: 9999, cap: 260, price: 400, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#0072bc' }, desc: '配备全车电加热玻璃与节能牵引的南北线防寒 6 节 B 型列车，畅通呼和浩特站与内大南校区' }),
+    M({ id: 'hh-fast', maps: ['hh'], name: '敕勒川空港 100 km/h 快线车', short: '敕勒川快线', from: 2020, to: 9999, cap: 265, price: 430, ops: 0.83, life: 35, max: 6, kmh: 100, look: 'future', lookX: { band: '#009e49' }, desc: '最高 100 km/h 的高寒快线列车，兼顾呼和浩特东站、白塔机场、伊利健康谷与西南盛乐新机场门户' }),
+    // 太原（社区扩展）：大运量龙城 A 型车、2 号线全自动 GoA4 A 型车与汾河空铁快线车
+    M({ id: 'ty-a1', maps: ['ty'], name: '太原龙城大运量 A 型地铁车', short: '太原 A 型', from: 2000, to: 9999, cap: 310, price: 410, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#0088a8' }, desc: '适配太原南北狭长河谷大客流的 6 节大运量 A 型车，高效承担迎泽大街跨汾河与太原双站通勤' }),
+    M({ id: 'ty-a2-auto', maps: ['ty'], name: '太原地铁 2 号线 GoA4 全自动 A 型车', short: '2 号线全自动', from: 2015, to: 9999, cap: 315, price: 445, ops: 0.84, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#d62828' }, desc: '山西首条全自动无人驾驶地铁同款 6 节 A 型列车，红白龙城涂装纵贯尖草坪、大南门与长风街' }),
+    M({ id: 'ty-fast', maps: ['ty'], name: '太原汾河空铁 100 km/h 快线车', short: '汾河空铁快车', from: 2020, to: 9999, cap: 295, price: 460, ops: 0.82, life: 35, max: 6, kmh: 100, look: 'paint', lookX: { band: '#e68a00' }, desc: '最高 100 km/h 的大运量快速列车，连接下元、太原站、太原南站与双跑道武宿国际机场' }),
+    // 徐州（社区扩展）：1/2 号线彭城 B 型车、3 号线节能 B 型车与 6 号线 GoA4 全自动 B 型车
+    M({ id: 'xz-b1', maps: ['xz'], name: '徐州地铁 1/2 号线彭城 B 型车', short: '彭城 B 型', from: 2000, to: 9999, cap: 255, price: 370, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d62828' }, desc: '淮海经济区首通地铁采用的 6 节不锈钢 B 型车，串联彭城广场、徐州站、徐州东站与大龙湖新城区' }),
+    M({ id: 'xz-b3', maps: ['xz'], name: '徐州地铁 3 号线节能 B 型车', short: '徐州 3 号线 B 型', from: 2015, to: 9999, cap: 260, price: 395, ops: 0.86, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#0072bc' }, desc: '配备永磁节能牵引的 6 节 B 型列车，承担老站南下铜山高新区与金山桥徐工基地大客流' }),
+    M({ id: 'xz-b6-auto', maps: ['xz'], name: '徐州地铁 6 号线 GoA4 全自动 B 型车', short: '6 号线全自动', from: 2021, to: 9999, cap: 265, price: 430, ops: 0.82, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#9b2c84' }, desc: '面向大龙湖新城区直连徐州东站打造的 GoA4 全自动无人驾驶 6 节节能 B 型列车' }),
+    // 石家庄（社区扩展）：大运量 6A 列车、2 号线新一代 A 型车与 4/5 号线 GoA4 全自动 A 型车
+    M({ id: 'sj-a1', maps: ['sj'], name: '石家庄地铁 1/3 号线大运量 6A 列车', short: '石家庄 6A 车', from: 2000, to: 9999, cap: 310, price: 410, ops: 0.90, life: 35, max: 6, kmh: 80, look: 'whiteNew', lookX: { band: '#d62828' }, desc: '宽敞高载客的 6 节 A 型省会主力车，高效承担中山路东西轴、石家庄新客站与跨滹沱河客流' }),
+    M({ id: 'sj-a2', maps: ['sj'], name: '石家庄地铁 2 号线新一代 A 型车', short: '石家庄新 A 型', from: 2015, to: 9999, cap: 315, price: 430, ops: 0.85, life: 35, max: 6, kmh: 80, look: 'paint', lookX: { band: '#2e9e5b' }, desc: '采用轻量化铝合金车体与变频节能牵引的新一代 6A 列车，纵贯铁道大学、北国商城与高铁站' }),
+    M({ id: 'sj-a4-auto', maps: ['sj'], name: '石家庄地铁 4/5 号线 GoA4 全自动 A 型车', short: '石家庄全自动 A 型', from: 2021, to: 9999, cap: 320, price: 460, ops: 0.81, life: 35, max: 6, kmh: 80, look: 'future', lookX: { band: '#0072bc' }, desc: '配备智慧运维与 GoA4 全自动无人驾驶系统的旗舰 6A 列车，服务主城加密与正定新区临空走廊' }),
   ];
   // ---------------- 车体型式（v3.6） ----------------
   // 三维列车、应急平面视图与购车侧视图按型式画不同的车体；只是外观，运量、编组、速度、价格与能用的线路仍按车型参数和制式规则。
@@ -340,6 +365,7 @@
     'ts-tram-classic': ['tram', { car: 30, sec: 5, w: 2.65 }], 'ts-tram-tianshui': ['tram', { car: 35, sec: 5, w: 2.65 }],   // 天水藉河与「天水号」五模块低地板有轨电车
     'mz-lrt-mhi': ['apm', {}], 'mz-lrt-next': ['apm', {}],   // 澳门轻轨全自动无人驾驶胶轮列车（三菱重工 Ocean Cruiser）
     'la-p865': ['lrv', { car: 27, sec: 2, panto: true }], 'la-p2000': ['lrv', { car: 27, sec: 2, panto: true }], 'la-p2550': ['lrv', { car: 27, sec: 2, panto: true }], 'la-p3010': ['lrv', { car: 27, sec: 2, panto: true }],   // 洛杉矶 LA Metro 高地板铰接轻轨车队
+    'zz-rapid': ['metro', { panto: true }], 'zz-auto': ['metro', { cab: 'glass' }], 'ty-a2-auto': ['metro', { cab: 'glass' }], 'xz-b6-auto': ['metro', { cab: 'glass' }], 'sj-a4-auto': ['metro', { cab: 'glass' }],   // 郑州航空港快车及各地 GoA4 全自动列车
     'sg-cx100': ['apm', {}], 'sg-crystal': ['apm', {}],   // 新加坡轻轨：胶轮全自动车
     'sy-millennium': ['deck2', {}], 'sy-waratah': ['deck2', {}],
     'ld-steam': ['steam', {}],
